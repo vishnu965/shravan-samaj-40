@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { LanguageSelector } from "@/components/LanguageSelector";
@@ -17,6 +18,7 @@ const interests = [
 ];
 
 export default function Onboarding() {
+  const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [selectedLanguages, setSelectedLanguages] = useState<string[]>([]);
   const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
@@ -42,7 +44,7 @@ export default function Onboarding() {
       setStep(step + 1);
     } else {
       // Complete onboarding - redirect to main app
-      window.location.href = "/home";
+      navigate("/home");
     }
   };
 
