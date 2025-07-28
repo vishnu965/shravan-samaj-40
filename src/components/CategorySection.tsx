@@ -1,0 +1,63 @@
+import { AudioCard } from "./AudioCard";
+import { Button } from "@/components/ui/button";
+import { ChevronRight } from "lucide-react";
+
+interface AudioContent {
+  id: string;
+  title: string;
+  author: string;
+  duration: string;
+  rating: number;
+  isPremium?: boolean;
+  description?: string;
+}
+
+interface CategorySectionProps {
+  title: string;
+  subtitle?: string;
+  content: AudioContent[];
+  showViewAll?: boolean;
+}
+
+export function CategorySection({ 
+  title, 
+  subtitle, 
+  content, 
+  showViewAll = true 
+}: CategorySectionProps) {
+  return (
+    <section className="space-y-4">
+      {/* Section Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h2 className="text-xl font-bold text-foreground">{title}</h2>
+          {subtitle && (
+            <p className="text-sm text-muted-foreground mt-1">{subtitle}</p>
+          )}
+        </div>
+        {showViewAll && (
+          <Button variant="ghost" size="sm" className="text-primary">
+            View All
+            <ChevronRight className="w-4 h-4" />
+          </Button>
+        )}
+      </div>
+
+      {/* Content Grid */}
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+        {content.map((item) => (
+          <AudioCard
+            key={item.id}
+            title={item.title}
+            author={item.author}
+            duration={item.duration}
+            category={title}
+            rating={item.rating}
+            isPremium={item.isPremium}
+            description={item.description}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
