@@ -51,7 +51,7 @@ export function LanguageSelector({
               className={`
                 relative cursor-pointer transition-all duration-200 hover:scale-105
                 ${isSelected 
-                  ? 'bg-gradient-primary border-primary shadow-primary' 
+                  ? 'bg-gradient-to-br from-primary to-primary-glow border-primary shadow-primary text-primary-foreground' 
                   : 'bg-card border-border hover:border-primary/50'
                 }
               `}

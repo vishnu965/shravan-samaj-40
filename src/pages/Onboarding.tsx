@@ -60,7 +60,7 @@ export default function Onboarding() {
       {/* Progress Bar */}
       <div className="w-full bg-muted h-1">
         <div 
-          className="h-full bg-gradient-primary transition-all duration-500"
+          className="h-full bg-gradient-to-r from-primary to-primary-glow transition-all duration-500"
           style={{ width: `${(step / 3) * 100}%` }}
         />
       </div>
@@ -88,7 +88,7 @@ export default function Onboarding() {
               </div>
 
               <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-                <Card className="p-6 text-center bg-gradient-card border-border">
+                <Card className="p-6 text-center bg-gradient-to-br from-card to-muted border-border">
                   <div className="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Headphones className="w-6 h-6 text-primary" />
                   </div>
@@ -98,7 +98,7 @@ export default function Onboarding() {
                   </p>
                 </Card>
 
-                <Card className="p-6 text-center bg-gradient-card border-border">
+                <Card className="p-6 text-center bg-gradient-to-br from-card to-muted border-border">
                   <div className="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
                     <BookOpen className="w-6 h-6 text-primary" />
                   </div>
@@ -108,7 +108,7 @@ export default function Onboarding() {
                   </p>
                 </Card>
 
-                <Card className="p-6 text-center bg-gradient-card border-border">
+                <Card className="p-6 text-center bg-gradient-to-br from-card to-muted border-border">
                   <div className="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Users className="w-6 h-6 text-primary" />
                   </div>
@@ -162,7 +162,7 @@ export default function Onboarding() {
                     className={`
                       relative cursor-pointer transition-all duration-200 hover:scale-105
                       ${isSelected 
-                        ? 'bg-gradient-primary border-primary shadow-primary' 
+                        ? 'bg-gradient-to-br from-primary to-primary-glow border-primary shadow-primary text-primary-foreground' 
                         : 'bg-card border-border hover:border-primary/50'
                       }
                     `}
