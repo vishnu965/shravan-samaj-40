@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CategorySection } from "@/components/CategorySection";
-import { AudioPlayer } from "@/components/AudioPlayer";
+import { Sidebar } from "@/components/Sidebar";
 import { 
   Search, 
   Bell, 
@@ -13,110 +13,52 @@ import {
   Clock,
   Download
 } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
+import { useNavigate } from "react-router-dom";
+import { supabase } from "@/integrations/supabase/client";
 
-// Sample data
-const trendingContent = [
-  {
-    id: "1",
-    title: "Rich Dad Poor Dad Summary",
-    author: "Robert Kiyosaki",
-    duration: "2h 30m",
-    rating: 4.8,
-    isPremium: false,
-    description: "Key insights from the bestselling financial literacy book"
-  },
-  {
-    id: "2",
-    title: "Mahabharata Katha",
-    author: "Devdutt Pattanaik",
-    duration: "8h 45m",
-    rating: 4.9,
-    isPremium: true,
-    description: "Epic tales from the greatest Indian scripture"
-  },
-  {
-    id: "3",
-    title: "UPSC History Marathon",
-    author: "Dr. Rajesh Sharma",
-    duration: "12h 15m",
-    rating: 4.7,
-    isPremium: true,
-    description: "Complete Indian history for civil services preparation"
-  },
-  {
-    id: "4",
-    title: "Motivational Stories",
-    author: "Sandeep Maheshwari",
-    duration: "1h 20m",
-    rating: 4.6,
-    isPremium: false,
-    description: "Inspiring stories to transform your mindset"
-  },
-  {
-    id: "5",
-    title: "Business Strategy Masterclass",
-    author: "Radhakrishnan Pillai",
-    duration: "3h 45m",
-    rating: 4.8,
-    isPremium: true,
-    description: "Learn business strategies from ancient wisdom"
-  }
-];
-
-const fictionContent = [
-  {
-    id: "6",
-    title: "Premchand Ki Kahaniyan",
-    author: "Munshi Premchand",
-    duration: "4h 30m",
-    rating: 4.9,
-    isPremium: false,
-    description: "Timeless Hindi stories by the master storyteller"
-  },
-  {
-    id: "7",
-    title: "Shantaram",
-    author: "Gregory David Roberts",
-    duration: "16h 20m",
-    rating: 4.7,
-    isPremium: true,
-    description: "An epic adventure set in the streets of Bombay"
-  },
-  {
-    id: "8",
-    title: "Devdas",
-    author: "Sarat Chandra Chattopadhyay",
-    duration: "6h 15m",
-    rating: 4.5,
-    isPremium: false,
-    description: "The classic tale of love and tragedy"
-  }
-];
-
-const examPrepContent = [
-  {
-    id: "9",
-    title: "SSC Mathematics Complete",
-    author: "Rakesh Yadav",
-    duration: "25h 30m",
-    rating: 4.8,
-    isPremium: true,
-    description: "Complete math preparation for SSC exams"
-  },
-  {
-    id: "10",
-    title: "English Grammar Mastery",
-    author: "Wren & Martin",
-    duration: "8h 45m",
-    rating: 4.6,
-    isPremium: false,
-    description: "Master English grammar for competitive exams"
-  }
-];
+interface AudioContent {
+  id: string;
+  title: string;
+  author: string;
+  duration: string;
+  rating: number;
+  is_premium?: boolean;
+  description?: string;
+  category: string;
+}
 
 export default function Home() {
-  const [isPlayerMinimized, setIsPlayerMinimized] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [audioContent, setAudioContent] = useState<AudioContent[]>([]);
+  const [loading, setLoading] = useState(true);
+  
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    fetchAudioContent();
+  }, []);
+
+  const fetchAudioContent = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('audio_content')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+      setAudioContent(data || []);
+    } catch (error) {
+      console.error('Error fetching audio content:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getTrendingContent = () => audioContent.filter(item => item.rating >= 4.5).slice(0, 5);
+  const getFictionContent = () => audioContent.filter(item => item.category === 'Fiction').slice(0, 5);
+  const getEducationContent = () => audioContent.filter(item => item.category === 'Education').slice(0, 5);
 
   return (
     <div className="min-h-screen bg-background pb-32">
@@ -126,7 +68,11 @@ export default function Home() {
           <div className="flex items-center justify-between">
             {/* Logo */}
             <div className="flex items-center gap-3">
-              <Button variant="ghost" size="icon" className="md:hidden">
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                onClick={() => setIsSidebarOpen(true)}
+              >
                 <Menu className="w-5 h-5" />
               </Button>
               <h1 className="text-2xl font-bold text-primary">Shravan</h1>
@@ -145,16 +91,34 @@ export default function Home() {
 
             {/* User Actions */}
             <div className="flex items-center gap-2">
-              <Button variant="ghost" size="icon">
+              <Button 
+                variant="ghost" 
+                size="icon"
+                onClick={() => navigate('/notifications')}
+              >
                 <Bell className="w-5 h-5" />
               </Button>
-              <Button variant="ghost" size="icon" onClick={() => window.location.href = "/login"}>
-                <User className="w-5 h-5" />
-              </Button>
-              <Button variant="outline" size="sm" onClick={() => window.location.href = "/photos"}>
+              {user ? (
+                <Button 
+                  variant="ghost" 
+                  size="icon"
+                  onClick={() => setIsSidebarOpen(true)}
+                >
+                  <User className="w-5 h-5" />
+                </Button>
+              ) : (
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => navigate('/auth')}
+                >
+                  Sign In
+                </Button>
+              )}
+              <Button variant="outline" size="sm" onClick={() => navigate('/photos')}>
                 Photos
               </Button>
-              <Button variant="outline" size="sm" onClick={() => window.location.href = "/pdfs"}>
+              <Button variant="outline" size="sm" onClick={() => navigate('/pdfs')}>
                 PDFs
               </Button>
             </div>
@@ -224,38 +188,38 @@ export default function Home() {
         </section>
 
         {/* Content Sections */}
-        <CategorySection
-          title="Trending Now"
-          subtitle="Most popular content this week"
-          content={trendingContent}
-        />
+        {loading ? (
+          <div className="text-center py-12">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+            <p className="text-muted-foreground">Loading content...</p>
+          </div>
+        ) : (
+          <>
+            <CategorySection
+              title="Trending Now"
+              subtitle="Most popular content this week"
+              content={getTrendingContent()}
+            />
 
-        <CategorySection
-          title="Fiction & Stories"
-          subtitle="Immerse yourself in captivating narratives"
-          content={fictionContent}
-        />
+            <CategorySection
+              title="Fiction & Stories"
+              subtitle="Immerse yourself in captivating narratives"
+              content={getFictionContent()}
+            />
 
-        <CategorySection
-          title="Exam Preparation"
-          subtitle="Excel in your competitive exams"
-          content={examPrepContent}
-        />
+            <CategorySection
+              title="Education"
+              subtitle="Excel in your learning journey"
+              content={getEducationContent()}
+            />
+          </>
+        )}
       </main>
 
-      {/* Audio Player */}
-      <AudioPlayer
-        isPlaying={isPlaying}
-        currentTime={45}
-        duration={180}
-        volume={75}
-        isMinimized={isPlayerMinimized}
-        currentTrack={{
-          title: "Rich Dad Poor Dad Summary",
-          author: "Robert Kiyosaki"
-        }}
-        onPlayPause={() => setIsPlaying(!isPlaying)}
-        onMinimize={() => setIsPlayerMinimized(!isPlayerMinimized)}
+      {/* Sidebar */}
+      <Sidebar 
+        isOpen={isSidebarOpen} 
+        onClose={() => setIsSidebarOpen(false)} 
       />
     </div>
   );

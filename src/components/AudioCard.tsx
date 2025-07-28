@@ -1,8 +1,10 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Play, Download, Clock, Star } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 interface AudioCardProps {
+  id?: string;
   title: string;
   author: string;
   duration: string;
@@ -14,6 +16,7 @@ interface AudioCardProps {
 }
 
 export function AudioCard({
+  id,
   title,
   author,
   duration,
@@ -23,6 +26,7 @@ export function AudioCard({
   imageUrl,
   description
 }: AudioCardProps) {
+  const navigate = useNavigate();
   return (
     <Card className="bg-gradient-card border-border hover:shadow-card transition-all duration-300 hover:scale-[1.02] overflow-hidden group">
       <div className="relative">
@@ -95,7 +99,12 @@ export function AudioCard({
 
           {/* Action Buttons */}
           <div className="flex gap-2 pt-2">
-            <Button variant="default" size="sm" className="flex-1">
+            <Button 
+              variant="default" 
+              size="sm" 
+              className="flex-1"
+              onClick={() => navigate(`/player/${id || title.toLowerCase().replace(/\s+/g, '-')}`)}
+            >
               <Play className="w-4 h-4" />
               Play
             </Button>

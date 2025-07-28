@@ -14,7 +14,111 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      audio_content: {
+        Row: {
+          audio_url: string | null
+          author: string
+          category: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          duration: string
+          id: string
+          image_url: string | null
+          is_premium: boolean | null
+          rating: number | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          audio_url?: string | null
+          author: string
+          category: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          duration: string
+          id?: string
+          image_url?: string | null
+          is_premium?: boolean | null
+          rating?: number | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          audio_url?: string | null
+          author?: string
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          duration?: string
+          id?: string
+          image_url?: string | null
+          is_premium?: boolean | null
+          rating?: number | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      notifications: {
+        Row: {
+          created_at: string
+          id: string
+          is_read: boolean | null
+          message: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_read?: boolean | null
+          message: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_read?: boolean | null
+          message?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          created_at: string
+          display_name: string | null
+          id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

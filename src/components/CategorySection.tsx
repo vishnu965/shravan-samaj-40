@@ -10,6 +10,7 @@ interface AudioContent {
   rating: number;
   isPremium?: boolean;
   description?: string;
+  category?: string;
 }
 
 interface CategorySectionProps {
@@ -48,10 +49,11 @@ export function CategorySection({
         {content.map((item) => (
           <AudioCard
             key={item.id}
+            id={item.id}
             title={item.title}
             author={item.author}
             duration={item.duration}
-            category={title}
+            category={item.category || title}
             rating={item.rating}
             isPremium={item.isPremium}
             description={item.description}
