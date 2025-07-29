@@ -110,6 +110,15 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             <Button
               variant="ghost"
               className="w-full justify-start gap-3"
+              onClick={() => handleNavigation('/content-manager')}
+            >
+              <Settings className="w-5 h-5" />
+              Content Manager
+            </Button>
+
+            <Button
+              variant="ghost"
+              className="w-full justify-start gap-3"
               onClick={() => handleNavigation('/settings')}
             >
               <Settings className="w-5 h-5" />

@@ -13,6 +13,7 @@ import Player from "./pages/Player";
 import PhotoGallery from "./pages/PhotoGallery";
 import PDFGallery from "./pages/PDFGallery";
 import NotFound from "./pages/NotFound";
+import ContentManager from "./pages/ContentManager";
 
 const queryClient = new QueryClient();
 
@@ -29,6 +30,7 @@ const App = () => (
             <Route path="/auth" element={<Auth />} />
             <Route path="/notifications" element={<Notifications />} />
             <Route path="/player/:id" element={<Player />} />
+            <Route path="/content-manager" element={<ContentManager />} />
             <Route path="/photos" element={<PhotoGallery />} />
             <Route path="/pdfs" element={<PDFGallery />} />
             <Route path="/index" element={<Index />} />
