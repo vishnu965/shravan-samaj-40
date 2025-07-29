@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Card } from "@/components/ui/card";
@@ -36,10 +36,12 @@ export default function Player() {
   const [content, setContent] = useState<AudioContent | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(75);
   const [playbackSpeed, setPlaybackSpeed] = useState(1);
   const [loading, setLoading] = useState(true);
   
+  const audioRef = useRef<HTMLAudioElement>(null);
   const navigate = useNavigate();
   const { id } = useParams();
   const { toast } = useToast();
@@ -50,15 +52,55 @@ export default function Player() {
     }
   }, [id]);
 
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const updateTime = () => setCurrentTime(audio.currentTime);
+    const updateDuration = () => setDuration(audio.duration);
+    const handleEnded = () => setIsPlaying(false);
+
+    audio.addEventListener('timeupdate', updateTime);
+    audio.addEventListener('loadedmetadata', updateDuration);
+    audio.addEventListener('ended', handleEnded);
+
+    return () => {
+      audio.removeEventListener('timeupdate', updateTime);
+      audio.removeEventListener('loadedmetadata', updateDuration);
+      audio.removeEventListener('ended', handleEnded);
+    };
+  }, [content]);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = volume / 100;
+    }
+  }, [volume]);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.playbackRate = playbackSpeed;
+    }
+  }, [playbackSpeed]);
+
   const fetchContent = async (contentId: string) => {
     try {
       const { data, error } = await supabase
         .from('audio_content')
         .select('*')
         .eq('id', contentId)
-        .single();
+        .maybeSingle();
 
       if (error) throw error;
+      if (!data) {
+        toast({
+          title: "Content not found",
+          description: "The requested audio content could not be found",
+          variant: "destructive",
+        });
+        navigate('/home');
+        return;
+      }
       setContent(data);
     } catch (error: any) {
       toast({
@@ -72,23 +114,47 @@ export default function Player() {
     }
   };
 
+  const togglePlayPause = async () => {
+    if (!audioRef.current || !content?.audio_url) {
+      toast({
+        title: "No audio file",
+        description: "This content doesn't have an audio file uploaded yet.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    try {
+      if (isPlaying) {
+        audioRef.current.pause();
+        setIsPlaying(false);
+      } else {
+        await audioRef.current.play();
+        setIsPlaying(true);
+      }
+    } catch (error) {
+      toast({
+        title: "Playback error",
+        description: "Could not play the audio file. Please try again.",
+        variant: "destructive",
+      });
+      setIsPlaying(false);
+    }
+  };
+
+  const handleSeek = (value: number[]) => {
+    if (audioRef.current) {
+      audioRef.current.currentTime = value[0];
+      setCurrentTime(value[0]);
+    }
+  };
+
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
     return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
-  const getDurationInSeconds = (duration: string) => {
-    // Convert "2h 30m" format to seconds
-    const hours = duration.match(/(\d+)h/);
-    const minutes = duration.match(/(\d+)m/);
-    
-    let totalSeconds = 0;
-    if (hours) totalSeconds += parseInt(hours[1]) * 3600;
-    if (minutes) totalSeconds += parseInt(minutes[1]) * 60;
-    
-    return totalSeconds || 180; // fallback to 3 minutes
-  };
 
   if (loading) {
     return (
@@ -111,7 +177,7 @@ export default function Player() {
     );
   }
 
-  const totalDuration = getDurationInSeconds(content.duration);
+  const totalDuration = duration || 0;
 
   return (
     <div className="min-h-screen bg-background">
@@ -182,7 +248,7 @@ export default function Player() {
                 value={[currentTime]}
                 max={totalDuration}
                 step={1}
-                onValueChange={(value) => setCurrentTime(value[0])}
+                onValueChange={handleSeek}
                 className="w-full"
               />
               <div className="flex justify-between text-xs text-muted-foreground">
@@ -200,8 +266,9 @@ export default function Player() {
               <Button 
                 variant="player" 
                 size="player" 
-                onClick={() => setIsPlaying(!isPlaying)}
+                onClick={togglePlayPause}
                 className="w-16 h-16"
+                disabled={!content?.audio_url}
               >
                 {isPlaying ? (
                   <Pause className="w-8 h-8" fill="currentColor" />
@@ -278,6 +345,15 @@ export default function Player() {
           </div>
         </Card>
       </main>
+
+      {/* Hidden Audio Element */}
+      {content?.audio_url && (
+        <audio
+          ref={audioRef}
+          src={content.audio_url}
+          preload="metadata"
+        />
+      )}
     </div>
   );
 }
