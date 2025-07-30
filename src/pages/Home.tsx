@@ -30,6 +30,7 @@ interface AudioContent {
   is_premium?: boolean;
   description?: string;
   category: string;
+  image_url?: string;
 }
 
 export default function Home() {
@@ -60,9 +61,9 @@ export default function Home() {
     }
   };
 
-  const getTrendingContent = () => audioContent.filter(item => item.rating >= 4.5).slice(0, 5);
-  const getFictionContent = () => audioContent.filter(item => item.category === 'Fiction').slice(0, 5);
-  const getEducationContent = () => audioContent.filter(item => item.category === 'Education').slice(0, 5);
+  const getTrendingContent = () => audioContent.filter(item => item.rating >= 4.5).slice(0, 6);
+  const getContentByCategory = (category: string) => audioContent.filter(item => item.category === category).slice(0, 6);
+  const getUniqueCategories = () => [...new Set(audioContent.map(item => item.category))].slice(0, 5);
 
   const isMobile = useIsMobile();
 
@@ -106,12 +107,22 @@ export default function Home() {
             {audioContent.length > 0 && (
               <section>
                 <Card className="relative overflow-hidden rounded-xl">
-                  <div className="aspect-video bg-gradient-to-br from-primary/20 to-primary/5 p-6 flex items-end">
-                    <div className="text-white">
-                      <h2 className="text-2xl font-bold text-foreground mb-2">
+                  <div className="aspect-video relative">
+                    {audioContent[0].image_url ? (
+                      <img 
+                        src={audioContent[0].image_url} 
+                        alt={audioContent[0].title}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-primary/20 to-primary/5" />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                    <div className="absolute bottom-4 left-4 text-white">
+                      <h2 className="text-2xl font-bold mb-2">
                         {audioContent[0].title}
                       </h2>
-                      <p className="text-muted-foreground">{audioContent[0].author}</p>
+                      <p className="text-white/80">{audioContent[0].author}</p>
                     </div>
                     <Button 
                       size="icon" 
@@ -120,101 +131,72 @@ export default function Home() {
                     >
                       <Play className="w-5 h-5 text-white" />
                     </Button>
+                    {audioContent[0].is_premium && (
+                      <Badge className="absolute top-4 left-4 bg-red-600 text-white text-xs">
+                        <Lock className="w-3 h-3 mr-1" />
+                        Premium
+                      </Badge>
+                    )}
                   </div>
                 </Card>
               </section>
             )}
 
-            {/* Categories with Horizontal Scroll */}
-            <section>
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold">Political & Social Dramas</h3>
-                <ChevronRight className="w-5 h-5 text-muted-foreground" />
-              </div>
-              <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
-                {audioContent.filter(item => item.category === 'Drama' || item.category === 'Politics').slice(0, 6).map((item) => (
-                  <Card key={item.id} className="flex-shrink-0 w-32 relative overflow-hidden">
-                    <div className="aspect-square bg-gradient-to-br from-red-500/20 to-orange-500/20 relative">
-                      {item.is_premium && (
-                        <Badge className="absolute top-2 left-2 bg-red-600 text-white text-xs">
-                          <Lock className="w-3 h-3 mr-1" />
-                        </Badge>
-                      )}
-                      <Button 
-                        size="icon" 
-                        className="absolute bottom-2 right-2 rounded-full bg-white/90 hover:bg-white text-black"
-                        onClick={() => navigate(`/player/${item.id}`)}
-                      >
-                        <Play className="w-4 h-4" />
-                      </Button>
-                    </div>
-                    <div className="p-2">
-                      <h4 className="text-sm font-semibold truncate">{item.title}</h4>
-                    </div>
-                  </Card>
-                ))}
-              </div>
-            </section>
+            {/* Dynamic Categories from Database */}
+            {getUniqueCategories().map((category, index) => {
+              const categoryContent = getContentByCategory(category);
+              if (categoryContent.length === 0) return null;
+              
+              const gradients = [
+                'from-red-500/20 to-orange-500/20',
+                'from-blue-500/20 to-purple-500/20', 
+                'from-green-500/20 to-teal-500/20',
+                'from-purple-500/20 to-pink-500/20',
+                'from-yellow-500/20 to-red-500/20'
+              ];
 
-            <section>
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold">Education & Learning</h3>
-                <ChevronRight className="w-5 h-5 text-muted-foreground" />
-              </div>
-              <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
-                {getEducationContent().map((item) => (
-                  <Card key={item.id} className="flex-shrink-0 w-32 relative overflow-hidden">
-                    <div className="aspect-square bg-gradient-to-br from-blue-500/20 to-purple-500/20 relative">
-                      {item.is_premium && (
-                        <Badge className="absolute top-2 left-2 bg-red-600 text-white text-xs">
-                          <Lock className="w-3 h-3 mr-1" />
-                        </Badge>
-                      )}
-                      <Button 
-                        size="icon" 
-                        className="absolute bottom-2 right-2 rounded-full bg-white/90 hover:bg-white text-black"
-                        onClick={() => navigate(`/player/${item.id}`)}
-                      >
-                        <Play className="w-4 h-4" />
-                      </Button>
-                    </div>
-                    <div className="p-2">
-                      <h4 className="text-sm font-semibold truncate">{item.title}</h4>
-                    </div>
-                  </Card>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold">Mind Games</h3>
-                <ChevronRight className="w-5 h-5 text-muted-foreground" />
-              </div>
-              <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
-                {audioContent.filter(item => item.category === 'Thriller' || item.category === 'Mystery').slice(0, 6).map((item) => (
-                  <Card key={item.id} className="flex-shrink-0 w-32 relative overflow-hidden">
-                    <div className="aspect-square bg-gradient-to-br from-green-500/20 to-teal-500/20 relative">
-                      {item.is_premium && (
-                        <Badge className="absolute top-2 left-2 bg-red-600 text-white text-xs">
-                          <Lock className="w-3 h-3 mr-1" />
-                        </Badge>
-                      )}
-                      <Button 
-                        size="icon" 
-                        className="absolute bottom-2 right-2 rounded-full bg-white/90 hover:bg-white text-black"
-                        onClick={() => navigate(`/player/${item.id}`)}
-                      >
-                        <Play className="w-4 h-4" />
-                      </Button>
-                    </div>
-                    <div className="p-2">
-                      <h4 className="text-sm font-semibold truncate">{item.title}</h4>
-                    </div>
-                  </Card>
-                ))}
-              </div>
-            </section>
+              return (
+                <section key={category}>
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-lg font-semibold">{category}</h3>
+                    <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                  </div>
+                  <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+                    {categoryContent.map((item) => (
+                      <Card key={item.id} className="flex-shrink-0 w-36 relative overflow-hidden">
+                        <div className="aspect-[3/4] relative">
+                          {item.image_url ? (
+                            <img 
+                              src={item.image_url} 
+                              alt={item.title}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <div className={`w-full h-full bg-gradient-to-br ${gradients[index % gradients.length]}`} />
+                          )}
+                          {item.is_premium && (
+                            <Badge className="absolute top-2 left-2 bg-red-600 text-white text-xs">
+                              <Lock className="w-3 h-3 mr-1" />
+                            </Badge>
+                          )}
+                          <Button 
+                            size="icon" 
+                            className="absolute bottom-2 right-2 rounded-full bg-white/90 hover:bg-white text-black"
+                            onClick={() => navigate(`/player/${item.id}`)}
+                          >
+                            <Play className="w-4 h-4" />
+                          </Button>
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                          <div className="absolute bottom-8 left-2 right-2">
+                            <h4 className="text-white text-sm font-bold leading-tight">{item.title}</h4>
+                          </div>
+                        </div>
+                      </Card>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
           </>
         )}
       </main>
