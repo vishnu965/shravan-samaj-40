@@ -14,6 +14,9 @@ import PhotoGallery from "./pages/PhotoGallery";
 import PDFGallery from "./pages/PDFGallery";
 import NotFound from "./pages/NotFound";
 import ContentManager from "./pages/ContentManager";
+import Subscription from "./pages/Subscription";
+import Explore from "./pages/Explore";
+import MySpace from "./pages/MySpace";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +30,9 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Onboarding />} />
             <Route path="/home" element={<Home />} />
+            <Route path="/subscription" element={<Subscription />} />
+            <Route path="/explore" element={<Explore />} />
+            <Route path="/my-space" element={<MySpace />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/notifications" element={<Notifications />} />
             <Route path="/player/:id" element={<Player />} />

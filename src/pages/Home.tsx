@@ -19,6 +19,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsMobile } from "@/hooks/use-mobile";
+import BottomNavigation from "@/components/BottomNavigation";
 
 interface AudioContent {
   id: string;
@@ -223,6 +224,8 @@ export default function Home() {
         isOpen={isSidebarOpen} 
         onClose={() => setIsSidebarOpen(false)} 
       />
+
+      <BottomNavigation />
     </div>
   );
 }
