@@ -3,19 +3,22 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CategorySection } from "@/components/CategorySection";
 import { Sidebar } from "@/components/Sidebar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { 
   Search, 
-  Bell, 
+  Mic,
   User, 
   Menu,
-  TrendingUp,
-  Star,
-  Clock,
-  Download
+  Play,
+  ChevronRight,
+  Lock
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 interface AudioContent {
   id: string;
@@ -60,134 +63,37 @@ export default function Home() {
   const getFictionContent = () => audioContent.filter(item => item.category === 'Fiction').slice(0, 5);
   const getEducationContent = () => audioContent.filter(item => item.category === 'Education').slice(0, 5);
 
+  const isMobile = useIsMobile();
+
   return (
-    <div className="min-h-screen bg-background pb-32">
-      {/* Header */}
-      <header className="sticky top-0 bg-background/95 backdrop-blur-sm border-b border-border z-30">
-        <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            {/* Logo */}
-            <div className="flex items-center gap-3">
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                onClick={() => setIsSidebarOpen(true)}
-              >
-                <Menu className="w-5 h-5" />
-              </Button>
-              <h1 className="text-2xl font-bold text-primary">Shravan</h1>
-            </div>
-
-            {/* Search Bar */}
-            <div className="flex-1 max-w-md mx-6">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <Input
-                  placeholder="Search audiobooks, podcasts, courses..."
-                  className="pl-10 bg-muted/50 border-0"
-                />
-              </div>
-            </div>
-
-            {/* User Actions */}
-            <div className="flex items-center gap-2">
-              <Button 
-                variant="ghost" 
-                size="icon"
-                onClick={() => navigate('/notifications')}
-              >
-                <Bell className="w-5 h-5" />
-              </Button>
-              {user ? (
-                <Button 
-                  variant="ghost" 
-                  size="icon"
-                  onClick={() => setIsSidebarOpen(true)}
-                >
-                  <User className="w-5 h-5" />
-                </Button>
-              ) : (
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  onClick={() => navigate('/auth')}
-                >
-                  Sign In
-                </Button>
-              )}
-              <Button variant="outline" size="sm" onClick={() => navigate('/photos')}>
-                Photos
-              </Button>
-              <Button variant="outline" size="sm" onClick={() => navigate('/pdfs')}>
-                PDFs
-              </Button>
-            </div>
+    <div className="min-h-screen bg-background pb-20">
+      {/* Mobile Header */}
+      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-30 px-4 py-3">
+        <div className="flex items-center gap-3">
+          {/* User Avatar */}
+          <Avatar className="w-10 h-10">
+            <AvatarImage src="/placeholder.svg" />
+            <AvatarFallback className="bg-primary/20 text-primary">
+              <User className="w-5 h-5" />
+            </AvatarFallback>
+          </Avatar>
+          
+          {/* Search Bar */}
+          <div className="flex-1 relative">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input
+              placeholder="Search on Shravan"
+              className="pl-10 pr-10 bg-muted/50 border-0 rounded-full"
+            />
+            <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 transform -translate-y-1/2">
+              <Mic className="w-4 h-4" />
+            </Button>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="container mx-auto px-4 py-6 space-y-8">
-        {/* Hero Banner */}
-        <section className="relative bg-gradient-card rounded-2xl p-8 overflow-hidden">
-          <div className="relative z-10 max-w-2xl">
-            <h2 className="text-3xl font-bold text-foreground mb-4">
-              Discover Amazing Audio Content
-            </h2>
-            <p className="text-muted-foreground mb-6">
-              Explore thousands of audiobooks, summaries, and courses in your favorite Indian languages. 
-              Learn something new every day.
-            </p>
-            <div className="flex gap-3">
-              <Button className="bg-gradient-primary">
-                Start Listening
-              </Button>
-              <Button variant="outline">
-                Browse Categories
-              </Button>
-            </div>
-          </div>
-          
-          {/* Background decoration */}
-          <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-primary/10 to-transparent" />
-        </section>
-
-        {/* Quick Stats */}
-        <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-gradient-card rounded-xl p-4 text-center border border-border">
-            <div className="flex items-center justify-center w-10 h-10 bg-primary/20 rounded-full mx-auto mb-2">
-              <TrendingUp className="w-5 h-5 text-primary" />
-            </div>
-            <div className="text-2xl font-bold text-foreground">5000+</div>
-            <div className="text-sm text-muted-foreground">Audio Content</div>
-          </div>
-          
-          <div className="bg-gradient-card rounded-xl p-4 text-center border border-border">
-            <div className="flex items-center justify-center w-10 h-10 bg-primary/20 rounded-full mx-auto mb-2">
-              <Star className="w-5 h-5 text-primary" />
-            </div>
-            <div className="text-2xl font-bold text-foreground">4.8</div>
-            <div className="text-sm text-muted-foreground">Avg Rating</div>
-          </div>
-          
-          <div className="bg-gradient-card rounded-xl p-4 text-center border border-border">
-            <div className="flex items-center justify-center w-10 h-10 bg-primary/20 rounded-full mx-auto mb-2">
-              <Clock className="w-5 h-5 text-primary" />
-            </div>
-            <div className="text-2xl font-bold text-foreground">50K+</div>
-            <div className="text-sm text-muted-foreground">Hours Listened</div>
-          </div>
-          
-          <div className="bg-gradient-card rounded-xl p-4 text-center border border-border">
-            <div className="flex items-center justify-center w-10 h-10 bg-primary/20 rounded-full mx-auto mb-2">
-              <Download className="w-5 h-5 text-primary" />
-            </div>
-            <div className="text-2xl font-bold text-foreground">10+</div>
-            <div className="text-sm text-muted-foreground">Languages</div>
-          </div>
-        </section>
-
-        {/* Content Sections */}
+      <main className="px-4 py-4 space-y-6">
         {loading ? (
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
@@ -195,23 +101,119 @@ export default function Home() {
           </div>
         ) : (
           <>
-            <CategorySection
-              title="Trending Now"
-              subtitle="Most popular content this week"
-              content={getTrendingContent()}
-            />
+            {/* Featured Content */}
+            {audioContent.length > 0 && (
+              <section>
+                <Card className="relative overflow-hidden rounded-xl">
+                  <div className="aspect-video bg-gradient-to-br from-primary/20 to-primary/5 p-6 flex items-end">
+                    <div className="text-white">
+                      <h2 className="text-2xl font-bold text-foreground mb-2">
+                        {audioContent[0].title}
+                      </h2>
+                      <p className="text-muted-foreground">{audioContent[0].author}</p>
+                    </div>
+                    <Button 
+                      size="icon" 
+                      className="absolute top-4 right-4 rounded-full bg-white/20 hover:bg-white/30"
+                      onClick={() => navigate(`/player/${audioContent[0].id}`)}
+                    >
+                      <Play className="w-5 h-5 text-white" />
+                    </Button>
+                  </div>
+                </Card>
+              </section>
+            )}
 
-            <CategorySection
-              title="Fiction & Stories"
-              subtitle="Immerse yourself in captivating narratives"
-              content={getFictionContent()}
-            />
+            {/* Categories with Horizontal Scroll */}
+            <section>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold">Political & Social Dramas</h3>
+                <ChevronRight className="w-5 h-5 text-muted-foreground" />
+              </div>
+              <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+                {audioContent.filter(item => item.category === 'Drama' || item.category === 'Politics').slice(0, 6).map((item) => (
+                  <Card key={item.id} className="flex-shrink-0 w-32 relative overflow-hidden">
+                    <div className="aspect-square bg-gradient-to-br from-red-500/20 to-orange-500/20 relative">
+                      {item.is_premium && (
+                        <Badge className="absolute top-2 left-2 bg-red-600 text-white text-xs">
+                          <Lock className="w-3 h-3 mr-1" />
+                        </Badge>
+                      )}
+                      <Button 
+                        size="icon" 
+                        className="absolute bottom-2 right-2 rounded-full bg-white/90 hover:bg-white text-black"
+                        onClick={() => navigate(`/player/${item.id}`)}
+                      >
+                        <Play className="w-4 h-4" />
+                      </Button>
+                    </div>
+                    <div className="p-2">
+                      <h4 className="text-sm font-semibold truncate">{item.title}</h4>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            </section>
 
-            <CategorySection
-              title="Education"
-              subtitle="Excel in your learning journey"
-              content={getEducationContent()}
-            />
+            <section>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold">Education & Learning</h3>
+                <ChevronRight className="w-5 h-5 text-muted-foreground" />
+              </div>
+              <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+                {getEducationContent().map((item) => (
+                  <Card key={item.id} className="flex-shrink-0 w-32 relative overflow-hidden">
+                    <div className="aspect-square bg-gradient-to-br from-blue-500/20 to-purple-500/20 relative">
+                      {item.is_premium && (
+                        <Badge className="absolute top-2 left-2 bg-red-600 text-white text-xs">
+                          <Lock className="w-3 h-3 mr-1" />
+                        </Badge>
+                      )}
+                      <Button 
+                        size="icon" 
+                        className="absolute bottom-2 right-2 rounded-full bg-white/90 hover:bg-white text-black"
+                        onClick={() => navigate(`/player/${item.id}`)}
+                      >
+                        <Play className="w-4 h-4" />
+                      </Button>
+                    </div>
+                    <div className="p-2">
+                      <h4 className="text-sm font-semibold truncate">{item.title}</h4>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            </section>
+
+            <section>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold">Mind Games</h3>
+                <ChevronRight className="w-5 h-5 text-muted-foreground" />
+              </div>
+              <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+                {audioContent.filter(item => item.category === 'Thriller' || item.category === 'Mystery').slice(0, 6).map((item) => (
+                  <Card key={item.id} className="flex-shrink-0 w-32 relative overflow-hidden">
+                    <div className="aspect-square bg-gradient-to-br from-green-500/20 to-teal-500/20 relative">
+                      {item.is_premium && (
+                        <Badge className="absolute top-2 left-2 bg-red-600 text-white text-xs">
+                          <Lock className="w-3 h-3 mr-1" />
+                        </Badge>
+                      )}
+                      <Button 
+                        size="icon" 
+                        className="absolute bottom-2 right-2 rounded-full bg-white/90 hover:bg-white text-black"
+                        onClick={() => navigate(`/player/${item.id}`)}
+                      >
+                        <Play className="w-4 h-4" />
+                      </Button>
+                    </div>
+                    <div className="p-2">
+                      <h4 className="text-sm font-semibold truncate">{item.title}</h4>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            </section>
           </>
         )}
       </main>
