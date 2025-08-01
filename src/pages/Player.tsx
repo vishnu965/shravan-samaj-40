@@ -117,7 +117,10 @@ export default function Player() {
   };
 
   const togglePlayPause = async () => {
+    console.log("Play button clicked", { audioRef: audioRef.current, audioUrl: content?.audio_url });
+    
     if (!audioRef.current || !content?.audio_url) {
+      console.log("No audio file available");
       toast({
         title: "No audio file",
         description: "This content doesn't have an audio file uploaded yet.",
