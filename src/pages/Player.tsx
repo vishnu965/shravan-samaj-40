@@ -18,6 +18,7 @@ import {
 import { useNavigate, useParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
 
 interface AudioContent {
   id: string;
@@ -45,6 +46,7 @@ export default function Player() {
   const navigate = useNavigate();
   const { id } = useParams();
   const { toast } = useToast();
+  const { user } = useAuth();
 
   useEffect(() => {
     if (id) {
@@ -121,6 +123,17 @@ export default function Player() {
         description: "This content doesn't have an audio file uploaded yet.",
         variant: "destructive",
       });
+      return;
+    }
+
+    // Check if content is premium and user has access
+    if (content.is_premium && !user) {
+      toast({
+        title: "Premium Content",
+        description: "Please subscribe to access premium content.",
+        variant: "destructive",
+      });
+      navigate('/subscription');
       return;
     }
 

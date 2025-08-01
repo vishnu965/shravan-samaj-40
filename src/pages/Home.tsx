@@ -20,6 +20,8 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useIsMobile } from "@/hooks/use-mobile";
 import BottomNavigation from "@/components/BottomNavigation";
+import { ProfileMenu } from "@/components/ProfileMenu";
+import { SearchModal } from "@/components/SearchModal";
 
 interface AudioContent {
   id: string;
@@ -37,6 +39,7 @@ export default function Home() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [audioContent, setAudioContent] = useState<AudioContent[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -72,22 +75,24 @@ export default function Home() {
       {/* Mobile Header */}
       <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-30 px-4 py-3">
         <div className="flex items-center gap-3">
-          {/* User Avatar */}
-          <Avatar className="w-10 h-10">
-            <AvatarImage src="/placeholder.svg" />
-            <AvatarFallback className="bg-primary/20 text-primary">
-              <User className="w-5 h-5" />
-            </AvatarFallback>
-          </Avatar>
+          {/* Profile Menu */}
+          <ProfileMenu />
           
           {/* Search Bar */}
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
               placeholder="Search on Shravan"
-              className="pl-10 pr-10 bg-muted/50 border-0 rounded-full"
+              className="pl-10 pr-10 bg-muted/50 border-0 rounded-full cursor-pointer"
+              onClick={() => setIsSearchOpen(true)}
+              readOnly
             />
-            <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 transform -translate-y-1/2">
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              className="absolute right-1 top-1/2 transform -translate-y-1/2"
+              onClick={() => setIsSearchOpen(true)}
+            >
               <Mic className="w-4 h-4" />
             </Button>
           </div>
@@ -159,11 +164,19 @@ export default function Home() {
                 <section key={category}>
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="text-lg font-semibold">{category}</h3>
-                    <ChevronRight className="w-5 h-5 text-muted-foreground" />
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => navigate(`/category/${category}`)}
+                      className="flex items-center gap-1"
+                    >
+                      <span className="text-sm">View All</span>
+                      <ChevronRight className="w-4 h-4" />
+                    </Button>
                   </div>
                   <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
                     {categoryContent.map((item) => (
-                      <Card key={item.id} className="flex-shrink-0 w-36 relative overflow-hidden">
+                      <Card key={item.id} className="flex-shrink-0 w-36 relative overflow-hidden hover:scale-105 transition-transform duration-200">
                         <div className="aspect-[3/4] relative">
                           {item.image_url ? (
                             <img 
@@ -208,6 +221,9 @@ export default function Home() {
       />
 
       <BottomNavigation />
+      
+      {/* Search Modal */}
+      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </div>
   );
 }
