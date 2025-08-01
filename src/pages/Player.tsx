@@ -126,16 +126,6 @@ export default function Player() {
       return;
     }
 
-    // Check if content is premium and user has access
-    if (content.is_premium && !user) {
-      toast({
-        title: "Premium Content",
-        description: "Please subscribe to access premium content.",
-        variant: "destructive",
-      });
-      navigate('/subscription');
-      return;
-    }
 
     try {
       if (isPlaying) {
