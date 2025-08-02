@@ -71,7 +71,7 @@ export default function AudioUploader({
 
       // Upload file to Supabase Storage
       const { data, error } = await supabase.storage
-        .from('audio-files')
+        .from('audio_files')
         .upload(filePath, file, {
           cacheControl: '3600',
           upsert: false
@@ -81,7 +81,7 @@ export default function AudioUploader({
 
       // Get public URL
       const { data: urlData } = supabase.storage
-        .from('audio-files')
+        .from('audio_files')
         .getPublicUrl(filePath);
 
       setUploadProgress(100);

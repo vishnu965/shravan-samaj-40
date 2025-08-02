@@ -1,22 +1,41 @@
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Check } from "lucide-react";
-import { languages, useLanguage } from "@/contexts/LanguageContext";
+import { useLanguage } from "@/contexts/LanguageContext";
+
+const languages = [
+  { code: "hi", name: "हिंदी", english: "Hindi" },
+  { code: "en", name: "English", english: "English" },
+  { code: "mr", name: "मराठी", english: "Marathi" },
+  { code: "ta", name: "தமிழ்", english: "Tamil" },
+  { code: "te", name: "తెలుగు", english: "Telugu" },
+  { code: "bn", name: "বাংলা", english: "Bengali" },
+  { code: "gu", name: "ગુજરાતી", english: "Gujarati" },
+  { code: "kn", name: "ಕನ್ನಡ", english: "Kannada" },
+  { code: "pa", name: "ਪੰਜਾਬੀ", english: "Punjabi" },
+  { code: "ml", name: "മലയാളം", english: "Malayalam" },
+];
 
 interface LanguageSelectorProps {
-  selectedLanguages?: string[];
-  onLanguageToggle?: (languageCode: string) => void;
   multiSelect?: boolean;
 }
 
 export function LanguageSelector({ 
-  selectedLanguages: propSelectedLanguages, 
-  onLanguageToggle: propOnLanguageToggle, 
   multiSelect = true 
 }: LanguageSelectorProps) {
-  const { selectedLanguages: contextSelectedLanguages, toggleLanguage } = useLanguage();
-  
-  const selectedLanguages = propSelectedLanguages || contextSelectedLanguages;
-  const onLanguageToggle = propOnLanguageToggle || toggleLanguage;
+  const { selectedLanguages, setSelectedLanguages } = useLanguage();
+
+  const handleLanguageToggle = (languageCode: string) => {
+    if (multiSelect) {
+      const newLanguages = selectedLanguages.includes(languageCode)
+        ? selectedLanguages.filter(l => l !== languageCode)
+        : [...selectedLanguages, languageCode];
+      setSelectedLanguages(newLanguages);
+    } else {
+      setSelectedLanguages([languageCode]);
+    }
+  };
+
   return (
     <div className="space-y-4">
       <div className="text-center space-y-2">
@@ -45,7 +64,7 @@ export function LanguageSelector({
                   : 'bg-card border-border hover:border-primary/50'
                 }
               `}
-              onClick={() => onLanguageToggle(language.code)}
+              onClick={() => handleLanguageToggle(language.code)}
             >
               <div className="p-4 text-center space-y-2">
                 {/* Native Script */}

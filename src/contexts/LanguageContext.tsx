@@ -1,30 +1,12 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-export interface Language {
-  code: string;
-  name: string;
-  english: string;
-}
-
-export const languages: Language[] = [
-  { code: "hi", name: "हिंदी", english: "Hindi" },
-  { code: "en", name: "English", english: "English" },
-  { code: "mr", name: "मराठी", english: "Marathi" },
-  { code: "ta", name: "தமிழ்", english: "Tamil" },
-  { code: "te", name: "తెలుగు", english: "Telugu" },
-  { code: "bn", name: "বাংলা", english: "Bengali" },
-  { code: "gu", name: "ગુજરાતી", english: "Gujarati" },
-  { code: "kn", name: "ಕನ್ನಡ", english: "Kannada" },
-  { code: "pa", name: "ਪੰਜਾਬੀ", english: "Punjabi" },
-  { code: "ml", name: "മലയാളം", english: "Malayalam" },
-];
-
 interface LanguageContextType {
   selectedLanguages: string[];
-  currentLanguage: string;
   setSelectedLanguages: (languages: string[]) => void;
+  currentLanguage: string;
   setCurrentLanguage: (language: string) => void;
-  toggleLanguage: (languageCode: string) => void;
+  addLanguage: (language: string) => void;
+  removeLanguage: (language: string) => void;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -35,9 +17,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     return saved ? JSON.parse(saved) : ['en'];
   });
   
-  const [currentLanguage, setCurrentLanguage] = useState(() => {
+  const [currentLanguage, setCurrentLanguage] = useState<string>(() => {
     const saved = localStorage.getItem('currentLanguage');
-    return saved || 'en';
+    return saved || selectedLanguages[0] || 'en';
   });
 
   useEffect(() => {
@@ -48,28 +30,32 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem('currentLanguage', currentLanguage);
   }, [currentLanguage]);
 
-  const toggleLanguage = (languageCode: string) => {
-    setSelectedLanguages(prev => {
-      if (prev.includes(languageCode)) {
-        const newLanguages = prev.filter(l => l !== languageCode);
-        // If removing current language, switch to another selected language
-        if (languageCode === currentLanguage && newLanguages.length > 0) {
-          setCurrentLanguage(newLanguages[0]);
-        }
-        return newLanguages;
-      } else {
-        return [...prev, languageCode];
+  const addLanguage = (language: string) => {
+    if (!selectedLanguages.includes(language)) {
+      setSelectedLanguages(prev => [...prev, language]);
+    }
+  };
+
+  const removeLanguage = (language: string) => {
+    if (selectedLanguages.length > 1) {
+      const newLanguages = selectedLanguages.filter(l => l !== language);
+      setSelectedLanguages(newLanguages);
+      
+      // If current language was removed, switch to first available
+      if (currentLanguage === language) {
+        setCurrentLanguage(newLanguages[0]);
       }
-    });
+    }
   };
 
   return (
     <LanguageContext.Provider value={{
       selectedLanguages,
-      currentLanguage,
       setSelectedLanguages,
+      currentLanguage,
       setCurrentLanguage,
-      toggleLanguage
+      addLanguage,
+      removeLanguage
     }}>
       {children}
     </LanguageContext.Provider>
@@ -78,7 +64,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
 export function useLanguage() {
   const context = useContext(LanguageContext);
-  if (context === undefined) {
+  if (!context) {
     throw new Error('useLanguage must be used within a LanguageProvider');
   }
   return context;
