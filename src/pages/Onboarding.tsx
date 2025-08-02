@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { LanguageSelector } from "@/components/LanguageSelector";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { ChevronRight, Headphones, BookOpen, Users, Trophy } from "lucide-react";
 import heroImage from "@/assets/hero-audio.jpg";
 
@@ -19,17 +20,9 @@ const interests = [
 
 export default function Onboarding() {
   const navigate = useNavigate();
+  const { selectedLanguages, setSelectedLanguages } = useLanguage();
   const [step, setStep] = useState(1);
-  const [selectedLanguages, setSelectedLanguages] = useState<string[]>([]);
   const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
-
-  const handleLanguageToggle = (languageCode: string) => {
-    setSelectedLanguages(prev => 
-      prev.includes(languageCode)
-        ? prev.filter(l => l !== languageCode)
-        : [...prev, languageCode]
-    );
-  };
 
   const handleInterestToggle = (interestId: string) => {
     setSelectedInterests(prev => 
@@ -134,11 +127,7 @@ export default function Onboarding() {
 
         {step === 2 && (
           <div className="max-w-4xl mx-auto">
-            <LanguageSelector
-              selectedLanguages={selectedLanguages}
-              onLanguageToggle={handleLanguageToggle}
-              multiSelect={true}
-            />
+            <LanguageSelector multiSelect={true} />
           </div>
         )}
 

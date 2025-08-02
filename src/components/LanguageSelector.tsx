@@ -1,32 +1,22 @@
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Check } from "lucide-react";
-import { useState } from "react";
-
-const languages = [
-  { code: "hi", name: "हिंदी", english: "Hindi" },
-  { code: "en", name: "English", english: "English" },
-  { code: "mr", name: "मराठी", english: "Marathi" },
-  { code: "ta", name: "தமிழ்", english: "Tamil" },
-  { code: "te", name: "తెలుగు", english: "Telugu" },
-  { code: "bn", name: "বাংলা", english: "Bengali" },
-  { code: "gu", name: "ગુજરાતી", english: "Gujarati" },
-  { code: "kn", name: "ಕನ್ನಡ", english: "Kannada" },
-  { code: "pa", name: "ਪੰਜਾਬੀ", english: "Punjabi" },
-  { code: "ml", name: "മലയാളം", english: "Malayalam" },
-];
+import { languages, useLanguage } from "@/contexts/LanguageContext";
 
 interface LanguageSelectorProps {
-  selectedLanguages: string[];
-  onLanguageToggle: (languageCode: string) => void;
+  selectedLanguages?: string[];
+  onLanguageToggle?: (languageCode: string) => void;
   multiSelect?: boolean;
 }
 
 export function LanguageSelector({ 
-  selectedLanguages, 
-  onLanguageToggle, 
+  selectedLanguages: propSelectedLanguages, 
+  onLanguageToggle: propOnLanguageToggle, 
   multiSelect = true 
 }: LanguageSelectorProps) {
+  const { selectedLanguages: contextSelectedLanguages, toggleLanguage } = useLanguage();
+  
+  const selectedLanguages = propSelectedLanguages || contextSelectedLanguages;
+  const onLanguageToggle = propOnLanguageToggle || toggleLanguage;
   return (
     <div className="space-y-4">
       <div className="text-center space-y-2">
