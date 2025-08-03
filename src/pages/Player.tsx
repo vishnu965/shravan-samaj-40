@@ -103,7 +103,18 @@ export default function Player() {
         navigate('/home');
         return;
       }
-      setContent(data);
+
+      // Generate audio URL from storage if audio_url is not a full URL
+      let audioUrl = data.audio_url;
+      if (audioUrl && !audioUrl.startsWith('http')) {
+        // Get public URL from storage
+        const { data: urlData } = supabase.storage
+          .from('audio_files')
+          .getPublicUrl(audioUrl);
+        audioUrl = urlData.publicUrl;
+      }
+
+      setContent({ ...data, audio_url: audioUrl });
     } catch (error: any) {
       toast({
         title: "Error",
@@ -117,10 +128,16 @@ export default function Player() {
   };
 
   const togglePlayPause = async () => {
-    console.log("Play button clicked", { audioRef: audioRef.current, audioUrl: content?.audio_url });
-    
-    if (!audioRef.current || !content?.audio_url) {
-      console.log("No audio file available");
+    if (!audioRef.current) {
+      toast({
+        title: "Player error",
+        description: "Audio player is not ready. Please try again.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!content?.audio_url) {
       toast({
         title: "No audio file",
         description: "This content doesn't have an audio file uploaded yet.",
@@ -129,19 +146,23 @@ export default function Player() {
       return;
     }
 
-
     try {
       if (isPlaying) {
         audioRef.current.pause();
         setIsPlaying(false);
       } else {
+        // Make sure the audio source is set
+        if (audioRef.current.src !== content.audio_url) {
+          audioRef.current.src = content.audio_url;
+        }
         await audioRef.current.play();
         setIsPlaying(true);
       }
-    } catch (error) {
+    } catch (error: any) {
+      console.error("Playback error:", error);
       toast({
         title: "Playback error",
-        description: "Could not play the audio file. Please try again.",
+        description: "Could not play the audio file. Please check the file format.",
         variant: "destructive",
       });
       setIsPlaying(false);
