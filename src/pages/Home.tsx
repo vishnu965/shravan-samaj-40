@@ -74,34 +74,39 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background pb-20">
       {/* Mobile Header */}
-      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-30 px-4 py-3">
+      <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-30 px-4 py-4">
         <div className="flex items-center gap-3">
-          {/* Profile Menu */}
-          <ProfileMenu />
+          {/* Profile Avatar */}
+          <Avatar className="w-10 h-10 animate-scale-in">
+            <AvatarImage src={user?.user_metadata?.avatar_url} />
+            <AvatarFallback className="bg-primary/20 text-primary">
+              <User className="w-5 h-5" />
+            </AvatarFallback>
+          </Avatar>
           
           {/* Search Bar */}
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
               placeholder="Search on Shravan"
-              className="pl-10 pr-10 bg-muted/50 border-0 rounded-full cursor-pointer"
+              className="pl-12 pr-12 bg-muted border-0 rounded-full h-11 cursor-pointer text-foreground placeholder:text-muted-foreground"
               onClick={() => setIsSearchOpen(true)}
               readOnly
             />
             <Button 
               variant="ghost" 
               size="icon" 
-              className="absolute right-1 top-1/2 transform -translate-y-1/2"
+              className="absolute right-2 top-1/2 transform -translate-y-1/2 w-8 h-8"
               onClick={() => setIsSearchOpen(true)}
             >
-              <Mic className="w-4 h-4" />
+              <Mic className="w-4 h-4 text-muted-foreground" />
             </Button>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="px-4 py-4 space-y-6">
+      <main className="px-4 py-2 space-y-6">
         {loading ? (
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
@@ -109,11 +114,11 @@ export default function Home() {
           </div>
         ) : (
           <>
-            {/* Featured Content */}
+            {/* Featured Hero Banner */}
             {audioContent.length > 0 && (
-              <section>
-                <Card className="relative overflow-hidden rounded-xl">
-                  <div className="aspect-video relative">
+              <section className="animate-zoom-fade-in">
+                <Card className="relative overflow-hidden rounded-2xl border-0 shadow-glow">
+                  <div className="aspect-[16/10] relative">
                     {audioContent[0].image_url ? (
                       <img 
                         src={audioContent[0].image_url} 
@@ -121,28 +126,36 @@ export default function Home() {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-primary/20 to-primary/5" />
+                      <div className="w-full h-full bg-gradient-hero" />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                    <div className="absolute bottom-4 left-4 text-white">
-                      <h2 className="text-2xl font-bold mb-2">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    
+                    {/* Premium Lock Badge */}
+                    {audioContent[0].is_premium && (
+                      <div className="absolute top-4 left-4">
+                        <div className="bg-red-600 text-white px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-lg">
+                          <Lock className="w-3 h-3" />
+                          Premium
+                        </div>
+                      </div>
+                    )}
+                    
+                    {/* Content */}
+                    <div className="absolute bottom-6 left-4 right-16 text-white">
+                      <h2 className="text-2xl font-bold mb-2 line-clamp-2 leading-tight">
                         {audioContent[0].title}
                       </h2>
-                      <p className="text-white/80">{audioContent[0].author}</p>
+                      <p className="text-white/80 text-sm">{audioContent[0].author}</p>
                     </div>
+                    
+                    {/* Animated Play Button */}
                     <Button 
                       size="icon" 
-                      className="absolute top-4 right-4 rounded-full bg-white/20 hover:bg-white/30"
+                      className="absolute bottom-6 right-4 w-14 h-14 rounded-full bg-white text-black hover:bg-white/90 animate-pulse-play shadow-xl"
                       onClick={() => navigate(`/player/${audioContent[0].id}`)}
                     >
-                      <Play className="w-5 h-5 text-white" />
+                      <Play className="w-6 h-6 ml-1" fill="currentColor" />
                     </Button>
-                    {audioContent[0].is_premium && (
-                      <Badge className="absolute top-4 left-4 bg-red-600 text-white text-xs">
-                        <Lock className="w-3 h-3 mr-1" />
-                        Premium
-                      </Badge>
-                    )}
                   </div>
                 </Card>
               </section>
@@ -157,30 +170,30 @@ export default function Home() {
               if (categoryContent.length === 0) return null;
               
               const gradients = [
-                'from-red-500/20 to-orange-500/20',
-                'from-blue-500/20 to-purple-500/20', 
-                'from-green-500/20 to-teal-500/20',
-                'from-purple-500/20 to-pink-500/20',
-                'from-yellow-500/20 to-red-500/20'
+                'from-red-500/30 to-orange-600/30',
+                'from-blue-500/30 to-purple-600/30', 
+                'from-green-500/30 to-teal-600/30',
+                'from-purple-500/30 to-pink-600/30',
+                'from-yellow-500/30 to-red-600/30'
               ];
 
               return (
-                <section key={category}>
+                <section key={category} className="animate-slide-up" style={{ animationDelay: `${index * 0.1}s` }}>
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-lg font-semibold">{category}</h3>
+                    <h3 className="text-xl font-bold text-foreground">{category}</h3>
                     <Button
                       variant="ghost"
                       size="sm"
                       onClick={() => navigate(`/category/${category}`)}
-                      className="flex items-center gap-1"
+                      className="flex items-center gap-1 text-muted-foreground hover:text-foreground"
                     >
                       <span className="text-sm">View All</span>
                       <ChevronRight className="w-4 h-4" />
                     </Button>
                   </div>
-                  <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
-                    {categoryContent.map((item) => (
-                      <Card key={item.id} className="flex-shrink-0 w-36 relative overflow-hidden hover:scale-105 transition-transform duration-200">
+                  <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+                    {categoryContent.map((item, itemIndex) => (
+                      <Card key={item.id} className="flex-shrink-0 w-40 relative overflow-hidden hover-scale-sm bg-card border-border rounded-xl shadow-card">
                         <div className="aspect-[3/4] relative">
                           {item.image_url ? (
                             <img 
@@ -191,21 +204,33 @@ export default function Home() {
                           ) : (
                             <div className={`w-full h-full bg-gradient-to-br ${gradients[index % gradients.length]}`} />
                           )}
+                          
+                          {/* Premium Lock Badge */}
                           {item.is_premium && (
-                            <Badge className="absolute top-2 left-2 bg-red-600 text-white text-xs">
-                              <Lock className="w-3 h-3 mr-1" />
-                            </Badge>
+                            <div className="absolute top-2 left-2">
+                              <div className="bg-red-600 text-white px-2 py-1 rounded-md text-xs font-bold flex items-center gap-1">
+                                <Lock className="w-3 h-3" />
+                              </div>
+                            </div>
                           )}
+                          
+                          {/* Play Button */}
                           <Button 
                             size="icon" 
-                            className="absolute bottom-2 right-2 rounded-full bg-white/90 hover:bg-white text-black"
+                            className="absolute bottom-2 right-2 w-10 h-10 rounded-full bg-white text-black hover:bg-white/90 shadow-lg"
                             onClick={() => navigate(`/player/${item.id}`)}
                           >
-                            <Play className="w-4 h-4" />
+                            <Play className="w-4 h-4 ml-0.5" fill="currentColor" />
                           </Button>
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                          <div className="absolute bottom-8 left-2 right-2">
-                            <h4 className="text-white text-sm font-bold leading-tight">{item.title}</h4>
+                          
+                          {/* Gradient Overlay */}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                          
+                          {/* Title */}
+                          <div className="absolute bottom-12 left-2 right-2">
+                            <h4 className="text-white text-sm font-bold leading-tight line-clamp-2">
+                              {item.title}
+                            </h4>
                           </div>
                         </div>
                       </Card>
