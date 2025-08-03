@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CategorySection } from "@/components/CategorySection";
+import { TrendingSection } from "@/components/TrendingSection";
 import { Sidebar } from "@/components/Sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
@@ -64,9 +65,9 @@ export default function Home() {
     }
   };
 
-  const getTrendingContent = () => audioContent.filter(item => item.rating >= 4.5).slice(0, 6);
-  const getContentByCategory = (category: string) => audioContent.filter(item => item.category === category).slice(0, 6);
-  const getUniqueCategories = () => [...new Set(audioContent.map(item => item.category))].slice(0, 5);
+  const getTrendingContent = () => audioContent.filter(item => item.category === 'trending');
+  const getContentByCategory = (category: string) => audioContent.filter(item => item.category === category && category !== 'trending').slice(0, 6);
+  const getUniqueCategories = () => [...new Set(audioContent.map(item => item.category))].filter(cat => cat !== 'trending').slice(0, 5);
 
   const isMobile = useIsMobile();
 
@@ -146,6 +147,9 @@ export default function Home() {
                 </Card>
               </section>
             )}
+
+            {/* Trending Section */}
+            <TrendingSection content={getTrendingContent()} />
 
             {/* Dynamic Categories from Database */}
             {getUniqueCategories().map((category, index) => {

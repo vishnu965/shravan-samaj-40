@@ -60,6 +60,15 @@ All colors MUST be HSL.
     
     --radius: 0.75rem;
 
+    /* Enhanced gradients for trending section */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    --gradient-card-hover: linear-gradient(135deg, hsl(var(--card)), hsl(var(--accent) / 0.1));
+    
+    /* Shadow effects for cards */
+    --shadow-card-hover: 0 20px 60px hsl(var(--primary) / 0.15);
+
+    --radius: 0.75rem;
+
     --sidebar-background: 0 0% 98%;
 
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -135,4 +144,37 @@ All colors MUST be HSL.
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
+
+  /* Scroll snap for horizontal scrolling */
+  .scroll-snap-align-start {
+    scroll-snap-align: start;
+  }
+
+  /* Pulse glow animation for premium buttons */
+  .animate-pulse-glow {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Hover scale utility */
+  .hover-scale {
+    transition: transform 0.2s ease-out;
+  }
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+}
+
+/* Custom animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(var(--primary) / 0.6);
+  }
+}
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.5); }
 }
