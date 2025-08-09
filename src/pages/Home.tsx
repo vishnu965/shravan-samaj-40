@@ -188,9 +188,9 @@ export default function Home() {
                       <ChevronRight className="w-4 h-4" />
                     </Button>
                   </div>
-                  <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+                  <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide snap-x snap-mandatory scroll-smooth">
                     {categoryContent.map((item, itemIndex) => (
-                      <Card key={item.id} role="button" tabIndex={0} onClick={() => navigate(`/player/${item.id}`)} className="flex-shrink-0 w-40 relative overflow-hidden hover-scale-sm bg-card border-border rounded-xl shadow-card cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/50">
+                      <Card key={item.id} role="button" tabIndex={0} onClick={() => navigate(`/player/${item.id}`)} className="flex-shrink-0 w-40 relative overflow-hidden hover-scale-sm bg-card border-border rounded-xl shadow-card cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/50 snap-start active:scale-95">
                         <div className="aspect-[3/4] relative">
                           {item.image_url ? (
                             <img 
