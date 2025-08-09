@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CategorySection } from "@/components/CategorySection";
-import { TrendingSection } from "@/components/TrendingSection";
+
 import { Sidebar } from "@/components/Sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
@@ -70,6 +70,7 @@ export default function Home() {
   const getUniqueCategories = () => [...new Set(audioContent.map(item => item.category))].filter(cat => cat !== 'trending').slice(0, 5);
 
   const isMobile = useIsMobile();
+  const heroItem = getTrendingContent()[0] || audioContent[0];
 
   return (
     <div className="min-h-screen bg-background pb-20">
@@ -115,14 +116,14 @@ export default function Home() {
         ) : (
           <>
             {/* Featured Hero Banner */}
-            {audioContent.length > 0 && (
+            {heroItem && (
               <section className="animate-zoom-fade-in">
                 <Card className="relative overflow-hidden rounded-2xl border-0 shadow-glow">
                   <div className="aspect-[16/10] relative">
-                    {audioContent[0].image_url ? (
+                    {heroItem.image_url ? (
                       <img 
-                        src={audioContent[0].image_url} 
-                        alt={audioContent[0].title}
+                        src={heroItem.image_url} 
+                        alt={heroItem.title}
                         className="w-full h-full object-cover"
                       />
                     ) : (
@@ -131,7 +132,7 @@ export default function Home() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                     
                     {/* Premium Lock Badge */}
-                    {audioContent[0].is_premium && (
+                    {heroItem.is_premium && (
                       <div className="absolute top-4 left-4">
                         <div className="bg-red-600 text-white px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-lg">
                           <Lock className="w-3 h-3" />
@@ -142,17 +143,13 @@ export default function Home() {
                     
                     {/* Content */}
                     <div className="absolute bottom-6 left-4 right-16 text-white">
-                      <h2 className="text-2xl font-bold mb-2 line-clamp-2 leading-tight">
-                        {audioContent[0].title}
-                      </h2>
-                      <p className="text-white/80 text-sm">{audioContent[0].author}</p>
                     </div>
                     
                     {/* Animated Play Button */}
                     <Button 
                       size="icon" 
                       className="absolute bottom-6 right-4 w-14 h-14 rounded-full bg-white text-black hover:bg-white/90 animate-pulse-play shadow-xl"
-                      onClick={() => navigate(`/player/${audioContent[0].id}`)}
+                      onClick={() => navigate(`/player/${heroItem.id}`)}
                     >
                       <Play className="w-6 h-6 ml-1" fill="currentColor" />
                     </Button>
@@ -162,7 +159,7 @@ export default function Home() {
             )}
 
             {/* Trending Section */}
-            <TrendingSection content={getTrendingContent()} />
+            
 
             {/* Dynamic Categories from Database */}
             {getUniqueCategories().map((category, index) => {
