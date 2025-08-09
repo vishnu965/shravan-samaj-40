@@ -87,7 +87,7 @@ export function TrendingSection({ content }: TrendingSectionProps) {
                 animationDelay: `${index * 0.1}s`
               }}
             >
-              <div className="bg-gradient-card border border-border rounded-xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 group">
+              <div role="button" tabIndex={0} onClick={() => window.location.href = `/player/${item.id}`} className="bg-gradient-card border border-border rounded-xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/50">
                 {/* Premium Badge */}
                 {item.is_premium && (
                   <div className="absolute top-3 left-3 z-10">
@@ -132,47 +132,6 @@ export function TrendingSection({ content }: TrendingSectionProps) {
                   </div>
                 </div>
 
-                {/* Content */}
-                <div className="p-6 space-y-4">
-                  {/* Title & Author */}
-                  <div className="space-y-2">
-                    <h3 className="font-bold text-lg text-foreground line-clamp-2 leading-tight group-hover:text-primary transition-colors duration-300">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground font-medium">
-                      {item.author}
-                    </p>
-                  </div>
-
-                  {/* Description */}
-                  {item.description && (
-                    <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
-                      {item.description}
-                    </p>
-                  )}
-
-                  {/* Rating & Duration */}
-                  <div className="flex items-center justify-between text-sm">
-                    <div className="flex items-center gap-1">
-                      <span className="text-yellow-400">⭐</span>
-                      <span className="font-medium text-foreground">{item.rating}</span>
-                    </div>
-                    <div className="flex items-center gap-1 text-muted-foreground">
-                      <span>🕒</span>
-                      <span>{item.duration}</span>
-                    </div>
-                  </div>
-
-                  {/* Action Button */}
-                  <Button 
-                    variant="default" 
-                    size="sm" 
-                    className="w-full bg-gradient-primary hover:bg-gradient-primary/90 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
-                    onClick={() => window.location.href = `/player/${item.id}`}
-                  >
-                    ▶ Play Now
-                  </Button>
-                </div>
               </div>
             </div>
           ))}

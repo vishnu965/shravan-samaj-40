@@ -193,7 +193,7 @@ export default function Home() {
                   </div>
                   <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
                     {categoryContent.map((item, itemIndex) => (
-                      <Card key={item.id} className="flex-shrink-0 w-40 relative overflow-hidden hover-scale-sm bg-card border-border rounded-xl shadow-card">
+                      <Card key={item.id} role="button" tabIndex={0} onClick={() => navigate(`/player/${item.id}`)} className="flex-shrink-0 w-40 relative overflow-hidden hover-scale-sm bg-card border-border rounded-xl shadow-card cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/50">
                         <div className="aspect-[3/4] relative">
                           {item.image_url ? (
                             <img 
@@ -226,12 +226,6 @@ export default function Home() {
                           {/* Gradient Overlay */}
                           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
                           
-                          {/* Title */}
-                          <div className="absolute bottom-12 left-2 right-2">
-                            <h4 className="text-white text-sm font-bold leading-tight line-clamp-2">
-                              {item.title}
-                            </h4>
-                          </div>
                         </div>
                       </Card>
                     ))}
