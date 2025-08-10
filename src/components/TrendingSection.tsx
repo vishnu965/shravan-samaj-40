@@ -1,7 +1,7 @@
 import { AudioCard } from "./AudioCard";
 import { Button } from "@/components/ui/button";
 import { ChevronRight, ChevronLeft } from "lucide-react";
-import { useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 
 interface AudioContent {
   id: string;
@@ -21,6 +21,31 @@ interface TrendingSectionProps {
 
 export function TrendingSection({ content }: TrendingSectionProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [showHint, setShowHint] = useState(true);
+
+  useEffect(() => {
+    if (!scrollRef.current || content.length < 2) return;
+    const shown = localStorage.getItem('trending_swipe_hint_shown');
+    if (shown) {
+      setShowHint(false);
+      return;
+    }
+    const t1 = window.setTimeout(() => {
+      scrollRef.current?.scrollBy({ left: 260, behavior: 'smooth' });
+    }, 600);
+    const t2 = window.setTimeout(() => {
+      scrollRef.current?.scrollBy({ left: -260, behavior: 'smooth' });
+    }, 1600);
+    const t3 = window.setTimeout(() => {
+      setShowHint(false);
+      localStorage.setItem('trending_swipe_hint_shown', '1');
+    }, 2600);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
+  }, [content.length]);
 
   const scrollLeft = () => {
     if (scrollRef.current) {
@@ -135,6 +160,13 @@ export function TrendingSection({ content }: TrendingSectionProps) {
             </div>
           ))}
         </div>
+
+        {/* Swipe hint overlay */}
+        {showHint && (
+          <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 bg-background/80 text-foreground text-xs px-3 py-1 rounded-full shadow-card backdrop-blur-sm animate-fade-in">
+            Swipe left to explore ←
+          </div>
+        )}
 
         {/* Gradient Overlays for Visual Effect */}
         <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-background to-transparent pointer-events-none"></div>
