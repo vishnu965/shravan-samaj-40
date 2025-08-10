@@ -72,9 +72,8 @@ export function TrendingSection({ content }: TrendingSectionProps) {
       <div className="relative">
         <div 
           ref={scrollRef}
-          className="flex gap-4 overflow-x-auto scrollbar-hide pb-4 scroll-smooth"
+          className="flex gap-4 overflow-x-auto scrollbar-hide pb-4 scroll-smooth snap-x snap-mandatory"
           style={{
-            scrollSnapType: 'x mandatory',
             msOverflowStyle: 'none',
             scrollbarWidth: 'none'
           }}
@@ -82,7 +81,7 @@ export function TrendingSection({ content }: TrendingSectionProps) {
           {content.map((item, index) => (
             <div 
               key={item.id} 
-              className="flex-shrink-0 w-72 scroll-snap-align-start animate-scale-in hover-scale"
+              className="flex-shrink-0 w-72 snap-start animate-scale-in hover-scale"
               style={{
                 animationDelay: `${index * 0.1}s`
               }}
