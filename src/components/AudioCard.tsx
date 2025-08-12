@@ -1,7 +1,9 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Play, Download, Clock, Star } from "lucide-react";
+import { Play, Download, Clock, Star, Lock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { PremiumLock } from "./PremiumLock";
+import { useSubscription } from "@/hooks/useSubscription";
 
 interface AudioCardProps {
   id?: string;
@@ -27,6 +29,9 @@ export function AudioCard({
   description
 }: AudioCardProps) {
   const navigate = useNavigate();
+  const { hasAccess } = useSubscription();
+
+  const canAccess = hasAccess(isPremium ? 'premium' : 'basic');
   return (
     <Card className="bg-gradient-card border-border hover:shadow-card transition-all duration-300 hover:scale-[1.02] overflow-hidden group">
       <div className="relative">
@@ -55,14 +60,36 @@ export function AudioCard({
 
           {/* Play Button Overlay */}
           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-            <Button variant="player" size="player" className="animate-pulse-glow">
-              <Play className="w-6 h-6" fill="currentColor" />
-            </Button>
+            {canAccess ? (
+              <Button 
+                variant="player" 
+                size="player" 
+                className="animate-pulse-glow"
+                onClick={() => navigate(`/player/${id || title.toLowerCase().replace(/\s+/g, '-')}`)}
+              >
+                <Play className="w-6 h-6" fill="currentColor" />
+              </Button>
+            ) : (
+              <Button 
+                variant="player" 
+                size="player" 
+                className="bg-primary/20 text-white"
+                onClick={() => navigate('/subscription')}
+              >
+                <Lock className="w-6 h-6" />
+              </Button>
+            )}
           </div>
         </div>
 
         {/* Content */}
-        <div className="p-4 space-y-3">
+        <div className="p-4 space-y-3 relative">
+          {/* Premium Lock Overlay */}
+          {isPremium && !canAccess && (
+            <div className="absolute inset-0 bg-black/80 backdrop-blur-sm rounded-lg flex items-center justify-center z-10">
+              <PremiumLock size="sm" showButton={false} />
+            </div>
+          )}
           {/* Category */}
           <div className="text-xs text-primary font-medium uppercase tracking-wide">
             {category}
@@ -103,12 +130,25 @@ export function AudioCard({
               variant="default" 
               size="sm" 
               className="flex-1"
-              onClick={() => navigate(`/player/${id || title.toLowerCase().replace(/\s+/g, '-')}`)}
+              onClick={() => canAccess ? navigate(`/player/${id || title.toLowerCase().replace(/\s+/g, '-')}`) : navigate('/subscription')}
             >
-              <Play className="w-4 h-4" />
-              Play
+              {canAccess ? (
+                <>
+                  <Play className="w-4 h-4" />
+                  Play
+                </>
+              ) : (
+                <>
+                  <Lock className="w-4 h-4" />
+                  Premium
+                </>
+              )}
             </Button>
-            <Button variant="audio" size="sm">
+            <Button 
+              variant="audio" 
+              size="sm"
+              disabled={!canAccess}
+            >
               <Download className="w-4 h-4" />
             </Button>
           </div>

@@ -119,6 +119,57 @@ export type Database = {
         }
         Relationships: []
       }
+      subscribers: {
+        Row: {
+          amount_paid: number | null
+          auto_renewal: boolean | null
+          created_at: string
+          email: string
+          id: string
+          payment_method: string | null
+          payment_transaction_id: string | null
+          phone_number: string | null
+          subscription_end: string | null
+          subscription_start: string | null
+          subscription_status: string
+          subscription_tier: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          amount_paid?: number | null
+          auto_renewal?: boolean | null
+          created_at?: string
+          email: string
+          id?: string
+          payment_method?: string | null
+          payment_transaction_id?: string | null
+          phone_number?: string | null
+          subscription_end?: string | null
+          subscription_start?: string | null
+          subscription_status?: string
+          subscription_tier?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          amount_paid?: number | null
+          auto_renewal?: boolean | null
+          created_at?: string
+          email?: string
+          id?: string
+          payment_method?: string | null
+          payment_transaction_id?: string | null
+          phone_number?: string | null
+          subscription_end?: string | null
+          subscription_start?: string | null
+          subscription_status?: string
+          subscription_tier?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

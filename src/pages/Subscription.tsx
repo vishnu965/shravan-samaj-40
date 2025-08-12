@@ -2,12 +2,50 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Star, Lock, Diamond, ArrowLeft } from "lucide-react";
+import { Star, Lock, Diamond, ArrowLeft, Crown, CheckCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import BottomNavigation from "@/components/BottomNavigation";
+import { PaymentModal } from "@/components/PaymentModal";
+import { useSubscription } from "@/hooks/useSubscription";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function Subscription() {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const { isSubscribed, subscriptionTier, subscriptionEnd } = useSubscription();
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState({
+    name: "Premium",
+    price: 499,
+    duration: "3 Months",
+    features: ["10,000+ Audio Content", "Offline Downloads", "No Ads", "High Quality Audio"]
+  });
+
+  const plans = [
+    {
+      name: "Premium Monthly",
+      price: 199,
+      duration: "1 Month",
+      features: ["10,000+ Audio Content", "Offline Downloads", "No Ads", "High Quality Audio"],
+      popular: false
+    },
+    {
+      name: "Premium Quarterly",
+      price: 499,
+      duration: "3 Months", 
+      features: ["10,000+ Audio Content", "Offline Downloads", "No Ads", "High Quality Audio", "Early Access"],
+      popular: true
+    }
+  ];
+
+  const handleStartTrial = (plan: typeof plans[0]) => {
+    if (!user) {
+      navigate('/auth');
+      return;
+    }
+    setSelectedPlan(plan);
+    setShowPaymentModal(true);
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-background/80 pb-20">
@@ -43,43 +81,70 @@ export default function Subscription() {
           </div>
         </div>
 
-        {/* Subscription Options */}
-        <Card className="bg-card/50 backdrop-blur-sm border-border/50 p-6 mb-6">
-          <div className="space-y-4">
-            {/* Trial Option */}
-            <div className="flex items-start gap-3 p-3 rounded-lg bg-primary/5 border border-primary/20">
-              <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center mt-1">
-                <Lock className="w-4 h-4 text-primary" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-semibold text-primary text-lg">Start trial by paying ₹2</h3>
-                <p className="text-sm text-muted-foreground">Refunded immediately</p>
+        {/* Current Subscription Status */}
+        {isSubscribed && (
+          <Card className="bg-green-500/10 border-green-500/20 p-4 mb-6">
+            <div className="flex items-center gap-3">
+              <CheckCircle className="w-8 h-8 text-green-600" />
+              <div>
+                <h3 className="font-semibold text-green-600">Active Subscription</h3>
+                <p className="text-sm text-muted-foreground">
+                  {subscriptionTier} plan - Valid until {subscriptionEnd ? new Date(subscriptionEnd).toLocaleDateString() : 'N/A'}
+                </p>
               </div>
             </div>
+          </Card>
+        )}
 
-            {/* Cancel Anytime */}
-            <div className="flex items-start gap-3 p-3">
-              <div className="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center mt-1">
-                <Lock className="w-4 h-4 text-green-600" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-semibold text-foreground text-lg">Trial Starts, Cancel Anytime</h3>
-                <p className="text-sm text-muted-foreground">Enjoy 10,000+ shows for free</p>
-              </div>
-            </div>
+        {/* Subscription Plans */}
+        <div className="space-y-4 mb-6">
+          <h3 className="text-lg font-semibold">Choose Your Plan</h3>
+          
+          {plans.map((plan, index) => (
+            <Card key={index} className={`p-4 ${plan.popular ? 'border-primary bg-primary/5' : 'bg-card/50'} backdrop-blur-sm border-border/50 relative`}>
+              {plan.popular && (
+                <Badge className="absolute -top-2 left-4 bg-primary text-primary-foreground">
+                  Most Popular
+                </Badge>
+              )}
+              
+              <div className="space-y-3">
+                <div className="flex justify-between items-start">
+                  <div>
+                    <h4 className="font-semibold text-lg flex items-center gap-2">
+                      <Crown className="w-5 h-5 text-primary" />
+                      {plan.name}
+                    </h4>
+                    <p className="text-sm text-muted-foreground">{plan.duration}</p>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-2xl font-bold text-primary">₹{plan.price}</div>
+                    <div className="text-xs text-muted-foreground">
+                      ₹{Math.round(plan.price / (plan.duration === '1 Month' ? 1 : 3))}/month
+                    </div>
+                  </div>
+                </div>
 
-            {/* Autopay */}
-            <div className="flex items-start gap-3 p-3">
-              <div className="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center mt-1">
-                <Diamond className="w-4 h-4 text-blue-600" />
+                <div className="space-y-2">
+                  {plan.features.map((feature, idx) => (
+                    <div key={idx} className="flex items-center gap-2 text-sm">
+                      <CheckCircle className="w-4 h-4 text-green-600 flex-shrink-0" />
+                      <span>{feature}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <Button 
+                  className="w-full h-10 font-semibold bg-primary hover:bg-primary/90"
+                  onClick={() => handleStartTrial(plan)}
+                  disabled={isSubscribed}
+                >
+                  {isSubscribed ? 'Already Subscribed' : `Get ${plan.name}`}
+                </Button>
               </div>
-              <div className="flex-1">
-                <h3 className="font-semibold text-foreground text-lg">Autopay ₹499/3 Months</h3>
-                <p className="text-sm text-muted-foreground">After 7 days, autopay every 3 Months</p>
-              </div>
-            </div>
-          </div>
-        </Card>
+            </Card>
+          ))}
+        </div>
 
         {/* Footer Text */}
         <p className="text-center text-sm text-muted-foreground mb-4">
@@ -103,13 +168,12 @@ export default function Subscription() {
           </div>
         </div>
 
-        {/* Start Trial Button */}
-        <Button 
-          className="w-full h-12 text-lg font-semibold bg-primary hover:bg-primary/90"
-          size="lg"
-        >
-          Start Trial
-        </Button>
+        {/* Payment Modal */}
+        <PaymentModal 
+          isOpen={showPaymentModal}
+          onClose={() => setShowPaymentModal(false)}
+          plan={selectedPlan}
+        />
       </main>
 
       <BottomNavigation />
