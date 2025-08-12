@@ -148,6 +148,13 @@ export default function Home() {
                       </div>
                     )}
                     
+                    {/* Highly Recommend Badge */}
+                    <div className="absolute top-4 right-4">
+                      <div className="bg-green-600 text-white px-3 py-1.5 rounded-full text-xs font-bold shadow-lg">
+                        Highly Recommend
+                      </div>
+                    </div>
+                    
                     {/* Content */}
                     <div className="absolute bottom-6 left-4 right-16 text-white">
                     </div>
