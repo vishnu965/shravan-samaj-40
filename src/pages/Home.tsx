@@ -78,8 +78,14 @@ export default function Home() {
       <header className="sticky top-0 bg-background/95 backdrop-blur-sm z-30 px-4 py-4">
         <div className="flex items-center gap-3">
           {/* Profile Avatar */}
-          <Avatar className="w-10 h-10 animate-scale-in">
-            <AvatarImage src={user?.user_metadata?.avatar_url} />
+          <Avatar
+            className="w-10 h-10 animate-scale-in cursor-pointer ring-0 focus:outline-none focus:ring-2 focus:ring-primary/50"
+            onClick={() => navigate('/my-space')}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate('/my-space'); } }}
+          >
+            <AvatarImage src={user?.user_metadata?.avatar_url} alt="User profile avatar" />
             <AvatarFallback className="bg-primary/20 text-primary">
               <User className="w-5 h-5" />
             </AvatarFallback>
