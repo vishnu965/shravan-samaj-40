@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CategorySection } from "@/components/CategorySection";
+import { TrendingSection } from "@/components/TrendingSection";
 
 import { Sidebar } from "@/components/Sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -165,7 +166,9 @@ export default function Home() {
             )}
 
             {/* Trending Section */}
-            
+            {getTrendingContent().length > 0 && (
+              <TrendingSection content={getTrendingContent()} />
+            )}
 
             {/* Dynamic Categories from Database */}
             {getUniqueCategories().map((category, index) => {
