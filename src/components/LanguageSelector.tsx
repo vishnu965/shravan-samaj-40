@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Check } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useTranslations } from "@/hooks/useTranslations";
 
 const languages = [
   { code: "hi", name: "हिंदी", english: "Hindi" },
@@ -23,7 +24,8 @@ interface LanguageSelectorProps {
 export function LanguageSelector({ 
   multiSelect = true 
 }: LanguageSelectorProps) {
-  const { selectedLanguages, setSelectedLanguages } = useLanguage();
+  const { selectedLanguages, setSelectedLanguages, setCurrentLanguage } = useLanguage();
+  const { t } = useTranslations();
 
   const handleLanguageToggle = (languageCode: string) => {
     if (multiSelect) {
@@ -31,8 +33,13 @@ export function LanguageSelector({
         ? selectedLanguages.filter(l => l !== languageCode)
         : [...selectedLanguages, languageCode];
       setSelectedLanguages(newLanguages);
+      // Set the first selected language as current language
+      if (newLanguages.length > 0 && !selectedLanguages.includes(languageCode)) {
+        setCurrentLanguage(languageCode);
+      }
     } else {
       setSelectedLanguages([languageCode]);
+      setCurrentLanguage(languageCode);
     }
   };
 
@@ -40,7 +47,7 @@ export function LanguageSelector({
     <div className="space-y-4">
       <div className="text-center space-y-2">
         <h2 className="text-2xl font-bold text-foreground">
-          Choose Your Languages
+          {t('chooseLanguages')}
         </h2>
         <p className="text-muted-foreground">
           {multiSelect 

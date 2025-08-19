@@ -4,6 +4,7 @@ import { Play, Download, Clock, Star, Lock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { PremiumLock } from "./PremiumLock";
 import { useSubscription } from "@/hooks/useSubscription";
+import { useTranslations } from "@/hooks/useTranslations";
 
 interface AudioCardProps {
   id?: string;
@@ -30,6 +31,7 @@ export function AudioCard({
 }: AudioCardProps) {
   const navigate = useNavigate();
   const { hasAccess } = useSubscription();
+  const { t } = useTranslations();
 
   const canAccess = hasAccess(isPremium ? 'premium' : 'basic');
   return (
@@ -54,7 +56,7 @@ export function AudioCard({
           {/* Premium Badge */}
           {isPremium && (
             <div className="absolute top-2 right-2 bg-primary text-primary-foreground text-xs px-2 py-1 rounded-full font-medium">
-              Premium
+              {t('premium')}
             </div>
           )}
 
@@ -135,12 +137,12 @@ export function AudioCard({
               {canAccess ? (
                 <>
                   <Play className="w-4 h-4" />
-                  Play
+                  {t('play')}
                 </>
               ) : (
                 <>
                   <Lock className="w-4 h-4" />
-                  Premium
+                  {t('premium')}
                 </>
               )}
             </Button>

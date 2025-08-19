@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
 import { useSubscription } from "@/hooks/useSubscription";
+import { useTranslations } from "@/hooks/useTranslations";
 
 interface PremiumLockProps {
   title?: string;
@@ -12,13 +13,17 @@ interface PremiumLockProps {
 }
 
 export function PremiumLock({ 
-  title = "Premium Content", 
-  description = "Subscribe to access this premium content",
+  title, 
+  description,
   size = 'md',
   showButton = true 
 }: PremiumLockProps) {
   const navigate = useNavigate();
   const { isSubscribed } = useSubscription();
+  const { t } = useTranslations();
+  
+  const defaultTitle = title || t('premiumContent');
+  const defaultDescription = description || t('subscribeToAccess');
 
   if (isSubscribed) return null;
 
@@ -47,9 +52,9 @@ export function PremiumLock({
         <div className="space-y-1">
           <h3 className="font-semibold text-foreground flex items-center gap-1">
             <Sparkles className="w-4 h-4 text-primary" />
-            {title}
+            {defaultTitle}
           </h3>
-          <p className="text-sm text-muted-foreground">{description}</p>
+          <p className="text-sm text-muted-foreground">{defaultDescription}</p>
         </div>
 
         {showButton && (
@@ -59,7 +64,7 @@ export function PremiumLock({
             className="bg-primary hover:bg-primary/90 text-primary-foreground"
           >
             <Crown className="w-4 h-4 mr-1" />
-            Get Premium
+            {t('getPremium')}
           </Button>
         )}
       </div>
