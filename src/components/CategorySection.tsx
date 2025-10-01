@@ -44,20 +44,21 @@ export function CategorySection({
         )}
       </div>
 
-      {/* Content Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+      {/* Content Grid - Horizontal Scroll for mobile, grid for desktop */}
+      <div className="flex md:grid overflow-x-auto md:overflow-visible gap-4 pb-4 md:pb-0 scrollbar-hide snap-x snap-mandatory md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {content.map((item) => (
-          <AudioCard
-            key={item.id}
-            id={item.id}
-            title={item.title}
-            author={item.author}
-            duration={item.duration}
-            category={item.category || title}
-            rating={item.rating}
-            isPremium={item.isPremium}
-            description={item.description}
-          />
+          <div key={item.id} className="flex-shrink-0 w-40 md:w-auto snap-start">
+            <AudioCard
+              id={item.id}
+              title={item.title}
+              author={item.author}
+              duration={item.duration}
+              category={item.category || title}
+              rating={item.rating}
+              isPremium={item.isPremium}
+              description={item.description}
+            />
+          </div>
         ))}
       </div>
     </section>

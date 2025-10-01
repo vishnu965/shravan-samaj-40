@@ -1,6 +1,6 @@
 import { AudioCard } from "./AudioCard";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, ChevronLeft } from "lucide-react";
+import { ChevronRight, ChevronLeft, Play } from "lucide-react";
 import { useRef, useEffect, useState } from "react";
 
 interface AudioContent {
@@ -66,11 +66,11 @@ export function TrendingSection({ content }: TrendingSectionProps) {
       {/* Section Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-foreground bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-            🔥 Trending Now
+          <h2 className="text-2xl font-bold text-foreground flex items-center gap-2">
+            <span className="text-primary">🔥</span> Trending Now
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
-            Most popular content this week
+            Most popular shows this week
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -78,7 +78,7 @@ export function TrendingSection({ content }: TrendingSectionProps) {
             variant="ghost" 
             size="icon" 
             onClick={scrollLeft}
-            className="h-8 w-8 rounded-full bg-gradient-primary/10 hover:bg-gradient-primary/20 transition-all duration-300"
+            className="h-9 w-9 rounded-full bg-muted hover:bg-primary/20 hover:text-primary transition-all duration-300"
           >
             <ChevronLeft className="w-4 h-4" />
           </Button>
@@ -86,7 +86,7 @@ export function TrendingSection({ content }: TrendingSectionProps) {
             variant="ghost" 
             size="icon" 
             onClick={scrollRight}
-            className="h-8 w-8 rounded-full bg-gradient-primary/10 hover:bg-gradient-primary/20 transition-all duration-300"
+            className="h-9 w-9 rounded-full bg-muted hover:bg-primary/20 hover:text-primary transition-all duration-300"
           >
             <ChevronRight className="w-4 h-4" />
           </Button>
@@ -106,56 +106,73 @@ export function TrendingSection({ content }: TrendingSectionProps) {
           {content.map((item, index) => (
             <div 
               key={item.id} 
-              className="flex-shrink-0 w-72 snap-start animate-scale-in hover-scale"
+              className="flex-shrink-0 w-64 snap-start"
               style={{
                 animationDelay: `${index * 0.1}s`
               }}
             >
-              <div role="button" tabIndex={0} onClick={() => window.location.href = `/player/${item.id}`} className="bg-gradient-card border border-border rounded-xl overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/50">
-                {/* Premium Badge */}
-                {item.is_premium && (
-                  <div className="absolute top-3 left-3 z-10">
-                    <div className="bg-gradient-to-r from-primary to-primary/80 text-primary-foreground text-xs font-medium px-3 py-1 rounded-full shadow-lg animate-pulse-glow">
-                      Premium
-                    </div>
-                  </div>
-                )}
-
+              <div 
+                role="button" 
+                tabIndex={0} 
+                onClick={() => window.location.href = `/player/${item.id}`} 
+                className="relative bg-card border border-border/50 rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover hover:border-primary/30 transition-all duration-300 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/50"
+              >
                 {/* Cover Image */}
-                <div className="aspect-video bg-gradient-primary/20 relative overflow-hidden">
+                <div className="aspect-[4/5] bg-gradient-hero relative overflow-hidden">
                   {item.image_url ? (
                     <img 
                       src={item.image_url} 
                       alt={item.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (
-                    <div className="flex items-center justify-center h-full">
-                      <div className="w-16 h-16 bg-gradient-primary/30 rounded-full flex items-center justify-center animate-pulse">
-                        <div className="w-8 h-8 bg-primary rounded-full opacity-60"></div>
+                    <div className="flex items-center justify-center h-full bg-gradient-primary/10">
+                      <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center">
+                        <div className="w-8 h-8 bg-primary/40 rounded-full"></div>
+                      </div>
+                    </div>
+                  )}
+                  
+                  {/* Premium Badge */}
+                  {item.is_premium && (
+                    <div className="absolute top-3 left-3 z-10">
+                      <div className="bg-gradient-primary text-primary-foreground text-xs font-bold px-3 py-1.5 rounded-full shadow-lg backdrop-blur-sm">
+                        PREMIUM
                       </div>
                     </div>
                   )}
                   
                   {/* Trending Badge */}
                   <div className="absolute top-3 right-3">
-                    <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs font-bold px-2 py-1 rounded-full shadow-lg">
-                      🔥 TRENDING
+                    <div className="bg-gradient-secondary text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg backdrop-blur-sm flex items-center gap-1">
+                      <span>🔥</span>
+                      <span>TRENDING</span>
                     </div>
                   </div>
 
+                  {/* Gradient Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+
+                  {/* Content Info */}
+                  <div className="absolute bottom-0 left-0 right-0 p-4 text-white space-y-1">
+                    <h3 className="font-bold text-sm line-clamp-2 leading-tight">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-white/80 line-clamp-1">
+                      {item.author}
+                    </p>
+                  </div>
+
                   {/* Play Button Overlay */}
-                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
+                  <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
                     <Button 
-                      variant="player" 
-                      size="player" 
-                      className="animate-scale-in transform group-hover:scale-110 transition-transform duration-300"
+                      size="icon"
+                      className="w-16 h-16 rounded-full bg-gradient-primary hover:scale-110 transition-transform shadow-primary"
                     >
-                      <div className="w-6 h-6 text-white">▶</div>
+                      <Play className="w-7 h-7 ml-1" fill="currentColor" />
                     </Button>
                   </div>
                 </div>
-
               </div>
             </div>
           ))}

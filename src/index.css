@@ -8,65 +8,59 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Dark theme inspired by Kuku FM */
-    --background: 220 13% 9%;
-    --foreground: 0 0% 95%;
+    /* Kuku FM inspired dark theme with orange accent */
+    --background: 222 47% 11%;
+    --foreground: 0 0% 98%;
 
-    --card: 220 13% 11%;
-    --card-foreground: 0 0% 95%;
+    --card: 222 47% 13%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 220 13% 11%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 222 47% 13%;
+    --popover-foreground: 0 0% 98%;
 
-    /* Primary red accent color */
-    --primary: 346 77% 49%;
-    --primary-foreground: 0 0% 98%;
-    --primary-glow: 346 77% 60%;
+    /* Orange primary color like Kuku FM */
+    --primary: 24 100% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 24 100% 70%;
 
-    --secondary: 220 13% 14%;
-    --secondary-foreground: 0 0% 95%;
+    --secondary: 222 47% 16%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 220 13% 14%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 222 47% 15%;
+    --muted-foreground: 0 0% 65%;
 
-    --accent: 220 13% 16%;
-    --accent-foreground: 0 0% 95%;
+    --accent: 222 47% 18%;
+    --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 13% 16%;
-    --input: 220 13% 16%;
-    --ring: 346 77% 49%;
+    --border: 222 47% 18%;
+    --input: 222 47% 15%;
+    --ring: 24 100% 60%;
 
     /* Audio player specific colors */
-    --player-bg: 222 25% 10%;
-    --player-controls: 36 45% 95%;
-    --waveform: 24 95% 60%;
+    --player-bg: 222 47% 10%;
+    --player-controls: 0 0% 98%;
+    --waveform: 24 100% 60%;
     
     /* Gradients for modern audio interface */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
-    --gradient-player: linear-gradient(180deg, hsl(var(--player-bg)), hsl(var(--background)));
-    --gradient-card: linear-gradient(135deg, hsl(var(--card)), hsl(var(--muted)));
+    --gradient-primary: linear-gradient(135deg, hsl(24 100% 60%), hsl(24 100% 50%));
+    --gradient-secondary: linear-gradient(135deg, hsl(24 100% 60%), hsl(14 100% 55%));
+    --gradient-player: linear-gradient(180deg, hsl(222 47% 10%), hsl(222 47% 11%));
+    --gradient-card: linear-gradient(135deg, hsl(222 47% 13%), hsl(222 47% 15%));
+    --gradient-hero: linear-gradient(135deg, hsl(24 100% 60% / 0.3), hsl(14 100% 55% / 0.2));
     
     /* Audio visualizer colors */
-    --viz-bar-1: 24 95% 60%;
-    --viz-bar-2: 24 85% 55%;
-    --viz-bar-3: 24 75% 50%;
+    --viz-bar-1: 24 100% 60%;
+    --viz-bar-2: 24 90% 55%;
+    --viz-bar-3: 24 80% 50%;
     
     /* Shadows with orange glow */
-    --shadow-primary: 0 10px 40px -10px hsl(var(--primary) / 0.3);
-    --shadow-card: 0 4px 20px hsl(222 25% 5% / 0.4);
+    --shadow-primary: 0 10px 40px -10px hsl(24 100% 60% / 0.4);
+    --shadow-card: 0 8px 24px hsl(222 47% 5% / 0.5);
+    --shadow-card-hover: 0 12px 32px hsl(24 100% 60% / 0.2);
     
-    --radius: 0.75rem;
-
-    /* Enhanced gradients for trending section */
-    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
-    --gradient-card-hover: linear-gradient(135deg, hsl(var(--card)), hsl(var(--accent) / 0.1));
-    
-    /* Shadow effects for cards */
-    --shadow-card-hover: 0 20px 60px hsl(var(--primary) / 0.15);
-
     --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
