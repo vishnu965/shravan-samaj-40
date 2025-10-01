@@ -88,25 +88,49 @@ export function PaymentModal({ isOpen, onClose, plan }: PaymentModalProps) {
       const endDate = new Date();
       endDate.setMonth(endDate.getMonth() + (plan.duration === '3 Months' ? 3 : 1));
 
-      // Update subscriber table
-      const { error } = await supabase
+      // Check if subscription exists
+      const { data: existingSubscription } = await supabase
         .from('subscribers')
-        .upsert({
-          user_id: user!.id,
-          email: user!.email!,
-          subscription_status: 'active',
-          subscription_tier: 'premium',
-          subscription_start: new Date().toISOString(),
-          subscription_end: endDate.toISOString(),
-          payment_method: 'phonepe',
-          payment_transaction_id: `TXN${Date.now()}`,
-          amount_paid: amount,
-          auto_renewal: true
-        }, {
-          onConflict: 'user_id'
-        });
+        .select('*')
+        .eq('user_id', user!.id)
+        .single();
 
-      if (error) throw error;
+      if (existingSubscription) {
+        // Update existing subscription
+        const { error } = await supabase
+          .from('subscribers')
+          .update({
+            subscription_status: 'active',
+            subscription_tier: 'premium',
+            subscription_start: new Date().toISOString(),
+            subscription_end: endDate.toISOString(),
+            payment_method: 'phonepe',
+            payment_transaction_id: `TXN${Date.now()}`,
+            amount_paid: amount,
+            auto_renewal: true
+          })
+          .eq('user_id', user!.id);
+
+        if (error) throw error;
+      } else {
+        // Insert new subscription
+        const { error } = await supabase
+          .from('subscribers')
+          .insert({
+            user_id: user!.id,
+            email: user!.email!,
+            subscription_status: 'active',
+            subscription_tier: 'premium',
+            subscription_start: new Date().toISOString(),
+            subscription_end: endDate.toISOString(),
+            payment_method: 'phonepe',
+            payment_transaction_id: `TXN${Date.now()}`,
+            amount_paid: amount,
+            auto_renewal: true
+          });
+
+        if (error) throw error;
+      }
 
       // Refresh subscription status
       await checkSubscription();
