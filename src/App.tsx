@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
 import { ThemeProvider } from "next-themes";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
 import Index from "./pages/Index";
 import Home from "./pages/Home";
 import Onboarding from "./pages/Onboarding";
@@ -34,17 +35,17 @@ const App = () => (
             <BrowserRouter>
             <Routes>
               <Route path="/" element={<Onboarding />} />
-              <Route path="/home" element={<Home />} />
-              <Route path="/subscription" element={<Subscription />} />
-              <Route path="/explore" element={<Explore />} />
-              <Route path="/my-space" element={<MySpace />} />
-              <Route path="/category/:category" element={<CategoryContent />} />
               <Route path="/auth" element={<Auth />} />
-              <Route path="/notifications" element={<Notifications />} />
-              <Route path="/player/:id" element={<Player />} />
-              <Route path="/content-manager" element={<ContentManager />} />
-              <Route path="/photos" element={<PhotoGallery />} />
-              <Route path="/pdfs" element={<PDFGallery />} />
+              <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+              <Route path="/subscription" element={<ProtectedRoute><Subscription /></ProtectedRoute>} />
+              <Route path="/explore" element={<ProtectedRoute><Explore /></ProtectedRoute>} />
+              <Route path="/my-space" element={<ProtectedRoute><MySpace /></ProtectedRoute>} />
+              <Route path="/category/:category" element={<ProtectedRoute><CategoryContent /></ProtectedRoute>} />
+              <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
+              <Route path="/player/:id" element={<ProtectedRoute><Player /></ProtectedRoute>} />
+              <Route path="/content-manager" element={<ProtectedRoute><ContentManager /></ProtectedRoute>} />
+              <Route path="/photos" element={<ProtectedRoute><PhotoGallery /></ProtectedRoute>} />
+              <Route path="/pdfs" element={<ProtectedRoute><PDFGallery /></ProtectedRoute>} />
               <Route path="/index" element={<Index />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
