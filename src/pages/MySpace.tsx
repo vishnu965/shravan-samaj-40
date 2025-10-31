@@ -6,14 +6,12 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   User,
-  Download,
   History,
   Heart,
   Settings,
   Crown,
   Play,
-  Clock,
-  Trash2
+  Clock
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useNavigate } from "react-router-dom";
@@ -24,23 +22,6 @@ export default function MySpace() {
   const navigate = useNavigate();
 
   // Mock data for user activities
-  const [downloads] = useState([
-    {
-      id: "1",
-      title: "Sample Audio 1",
-      author: "Author 1",
-      duration: "15:30",
-      downloadedAt: "2024-01-15"
-    },
-    {
-      id: "2", 
-      title: "Sample Audio 2",
-      author: "Author 2",
-      duration: "22:45",
-      downloadedAt: "2024-01-14"
-    }
-  ]);
-
   const [watchHistory] = useState([
     {
       id: "1",
@@ -116,11 +97,7 @@ export default function MySpace() {
             </div>
           </div>
           
-          <div className="grid grid-cols-3 gap-4 mt-6">
-            <div className="text-center">
-              <div className="text-2xl font-bold text-primary">{downloads.length}</div>
-              <div className="text-xs text-muted-foreground">Downloads</div>
-            </div>
+          <div className="grid grid-cols-2 gap-4 mt-6">
             <div className="text-center">
               <div className="text-2xl font-bold text-primary">{watchHistory.length}</div>
               <div className="text-xs text-muted-foreground">Listened</div>
@@ -135,43 +112,11 @@ export default function MySpace() {
 
       {/* Activity Tabs */}
       <section className="px-4">
-        <Tabs defaultValue="downloads" className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="downloads">Downloads</TabsTrigger>
+        <Tabs defaultValue="history" className="w-full">
+          <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="history">History</TabsTrigger>
             <TabsTrigger value="favorites">Favorites</TabsTrigger>
           </TabsList>
-          
-          <TabsContent value="downloads" className="space-y-3 mt-4">
-            {downloads.map((item) => (
-              <Card key={item.id} className="p-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-primary/20 to-primary/5 rounded-lg flex items-center justify-center">
-                    <Download className="w-5 h-5 text-primary" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-semibold truncate">{item.title}</h4>
-                    <p className="text-sm text-muted-foreground">{item.author}</p>
-                    <div className="flex items-center gap-3 mt-1">
-                      <div className="flex items-center gap-1">
-                        <Clock className="w-3 h-3 text-muted-foreground" />
-                        <span className="text-xs text-muted-foreground">{item.duration}</span>
-                      </div>
-                      <span className="text-xs text-muted-foreground">Downloaded: {item.downloadedAt}</span>
-                    </div>
-                  </div>
-                  <div className="flex gap-2">
-                    <Button size="icon" variant="ghost" onClick={() => navigate(`/player/${item.id}`)}>
-                      <Play className="w-4 h-4" />
-                    </Button>
-                    <Button size="icon" variant="ghost">
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
-                  </div>
-                </div>
-              </Card>
-            ))}
-          </TabsContent>
           
           <TabsContent value="history" className="space-y-3 mt-4">
             {watchHistory.map((item) => (
