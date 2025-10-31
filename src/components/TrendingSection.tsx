@@ -49,13 +49,13 @@ export function TrendingSection({ content }: TrendingSectionProps) {
 
   const scrollLeft = () => {
     if (scrollRef.current) {
-      scrollRef.current.scrollBy({ left: -320, behavior: 'smooth' });
+      scrollRef.current.scrollBy({ left: -240, behavior: 'smooth' });
     }
   };
 
   const scrollRight = () => {
     if (scrollRef.current) {
-      scrollRef.current.scrollBy({ left: 320, behavior: 'smooth' });
+      scrollRef.current.scrollBy({ left: 240, behavior: 'smooth' });
     }
   };
 
@@ -97,7 +97,7 @@ export function TrendingSection({ content }: TrendingSectionProps) {
       <div className="relative">
         <div 
           ref={scrollRef}
-          className="flex gap-4 overflow-x-auto scrollbar-hide pb-4 scroll-smooth snap-x snap-mandatory"
+          className="flex gap-3 overflow-x-auto scrollbar-hide pb-4 scroll-smooth snap-x snap-mandatory"
           style={{
             msOverflowStyle: 'none',
             scrollbarWidth: 'none'
@@ -106,7 +106,7 @@ export function TrendingSection({ content }: TrendingSectionProps) {
           {content.map((item, index) => (
             <div 
               key={item.id} 
-              className="flex-shrink-0 w-64 snap-start"
+              className="flex-shrink-0 w-40 snap-start"
               style={{
                 animationDelay: `${index * 0.1}s`
               }}
@@ -115,10 +115,10 @@ export function TrendingSection({ content }: TrendingSectionProps) {
                 role="button" 
                 tabIndex={0} 
                 onClick={() => window.location.href = `/player/${item.id}`} 
-                className="relative bg-card border border-border/50 rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover hover:border-primary/30 transition-all duration-300 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/50"
+                className="relative bg-card border border-border/50 rounded-xl overflow-hidden shadow-card hover:shadow-card-hover hover:border-primary/30 transition-all duration-300 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/50"
               >
                 {/* Cover Image */}
-                <div className="aspect-[4/5] bg-gradient-hero relative overflow-hidden">
+                <div className="aspect-[3/4] bg-gradient-hero relative overflow-hidden">
                   {item.image_url ? (
                     <img 
                       src={item.image_url} 
@@ -127,26 +127,25 @@ export function TrendingSection({ content }: TrendingSectionProps) {
                     />
                   ) : (
                     <div className="flex items-center justify-center h-full bg-gradient-primary/10">
-                      <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center">
-                        <div className="w-8 h-8 bg-primary/40 rounded-full"></div>
+                      <div className="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center">
+                        <div className="w-5 h-5 bg-primary/40 rounded-full"></div>
                       </div>
                     </div>
                   )}
                   
                   {/* Premium Badge */}
                   {item.is_premium && (
-                    <div className="absolute top-3 left-3 z-10">
-                      <div className="bg-gradient-primary text-primary-foreground text-xs font-bold px-3 py-1.5 rounded-full shadow-lg backdrop-blur-sm">
+                    <div className="absolute top-2 left-2 z-10">
+                      <div className="bg-gradient-primary text-primary-foreground text-[10px] font-bold px-2 py-1 rounded-full shadow-lg backdrop-blur-sm">
                         PREMIUM
                       </div>
                     </div>
                   )}
                   
                   {/* Trending Badge */}
-                  <div className="absolute top-3 right-3">
-                    <div className="bg-gradient-secondary text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg backdrop-blur-sm flex items-center gap-1">
+                  <div className="absolute top-2 right-2">
+                    <div className="bg-gradient-secondary text-white text-[10px] font-bold px-2 py-1 rounded-full shadow-lg backdrop-blur-sm flex items-center gap-1">
                       <span>🔥</span>
-                      <span>TRENDING</span>
                     </div>
                   </div>
 
@@ -154,11 +153,11 @@ export function TrendingSection({ content }: TrendingSectionProps) {
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
 
                   {/* Content Info */}
-                  <div className="absolute bottom-0 left-0 right-0 p-4 text-white space-y-1">
-                    <h3 className="font-bold text-sm line-clamp-2 leading-tight">
+                  <div className="absolute bottom-0 left-0 right-0 p-2.5 text-white space-y-0.5">
+                    <h3 className="font-bold text-xs line-clamp-2 leading-tight">
                       {item.title}
                     </h3>
-                    <p className="text-xs text-white/80 line-clamp-1">
+                    <p className="text-[10px] text-white/80 line-clamp-1">
                       {item.author}
                     </p>
                   </div>
@@ -167,9 +166,9 @@ export function TrendingSection({ content }: TrendingSectionProps) {
                   <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center">
                     <Button 
                       size="icon"
-                      className="w-16 h-16 rounded-full bg-gradient-primary hover:scale-110 transition-transform shadow-primary"
+                      className="w-12 h-12 rounded-full bg-gradient-primary hover:scale-110 transition-transform shadow-primary"
                     >
-                      <Play className="w-7 h-7 ml-1" fill="currentColor" />
+                      <Play className="w-5 h-5 ml-0.5" fill="currentColor" />
                     </Button>
                   </div>
                 </div>
