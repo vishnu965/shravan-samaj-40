@@ -74,9 +74,9 @@ export default function Home() {
   const heroItem = getTrendingContent()[0] || audioContent[0];
 
   return (
-    <div className="min-h-screen bg-background pb-20">
+    <div className="h-screen flex flex-col overflow-hidden bg-background">
       {/* Mobile Header */}
-      <header className="sticky top-0 bg-background/98 backdrop-blur-md z-30 px-4 py-3 border-b border-border/50">
+      <header className="flex-shrink-0 bg-background/98 backdrop-blur-md z-30 px-4 py-3 border-b border-border/50">
         <div className="flex items-center gap-3">
           {/* Profile Avatar */}
           <Avatar
@@ -114,7 +114,7 @@ export default function Home() {
       </header>
 
       {/* Main Content */}
-      <main className="px-4 py-2 space-y-6">
+      <main className="flex-1 overflow-y-auto px-4 py-4 space-y-6 pb-20">
         {loading ? (
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
