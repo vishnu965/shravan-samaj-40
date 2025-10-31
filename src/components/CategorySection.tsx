@@ -45,9 +45,9 @@ export function CategorySection({
       </div>
 
       {/* Content Grid - Horizontal Scroll for mobile, grid for desktop */}
-      <div className="flex md:grid overflow-x-auto md:overflow-visible gap-4 pb-4 md:pb-0 scrollbar-hide snap-x snap-mandatory md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      <div className="flex md:grid overflow-x-auto md:overflow-visible gap-3 pb-4 md:pb-0 scrollbar-hide snap-x snap-mandatory md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
         {content.map((item) => (
-          <div key={item.id} className="flex-shrink-0 w-40 md:w-auto snap-start">
+          <div key={item.id} className="flex-shrink-0 w-32 md:w-auto snap-start">
             <AudioCard
               id={item.id}
               title={item.title}
