@@ -9,7 +9,6 @@ import {
   SkipBack, 
   SkipForward, 
   Volume2, 
-  Download,
   Heart,
   ArrowLeft,
   Share,
@@ -19,6 +18,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
+import { toast as sonnerToast } from "sonner";
 
 interface AudioContent {
   id: string;
@@ -41,6 +41,7 @@ export default function Player() {
   const [volume, setVolume] = useState(75);
   const [playbackSpeed, setPlaybackSpeed] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [isLiked, setIsLiked] = useState(false);
   
   const audioRef = useRef<HTMLAudioElement>(null);
   const navigate = useNavigate();
@@ -180,6 +181,11 @@ export default function Player() {
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
     return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  const handleLike = () => {
+    setIsLiked(!isLiked);
+    sonnerToast.success(isLiked ? "Removed from favorites" : "Added to favorites");
   };
 
 
@@ -339,12 +345,8 @@ export default function Player() {
 
               {/* Action Buttons */}
               <div className="flex gap-2">
-                <Button variant="audio" size="icon">
-                  <Heart className="w-4 h-4" />
-                </Button>
-                
-                <Button variant="audio" size="icon">
-                  <Download className="w-4 h-4" />
+                <Button variant="audio" size="icon" onClick={handleLike}>
+                  <Heart className={`w-4 h-4 ${isLiked ? 'fill-primary text-primary' : ''}`} />
                 </Button>
 
                 <Button variant="audio" size="icon">
