@@ -7,12 +7,12 @@ import {
   SkipBack, 
   SkipForward, 
   Volume2, 
-  Download,
   Heart,
   MoreHorizontal,
   Minimize2
 } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 
 interface AudioPlayerProps {
   isPlaying?: boolean;
@@ -47,6 +47,12 @@ export function AudioPlayer({
   onMinimize
 }: AudioPlayerProps) {
   const [playbackSpeed, setPlaybackSpeed] = useState(1);
+  const [isLiked, setIsLiked] = useState(false);
+
+  const handleLike = () => {
+    setIsLiked(!isLiked);
+    toast.success(isLiked ? "Removed from favorites" : "Added to favorites");
+  };
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -164,12 +170,8 @@ export function AudioPlayer({
             </div>
 
             {/* Action Buttons */}
-            <Button variant="audio" size="icon">
-              <Heart className="w-4 h-4" />
-            </Button>
-            
-            <Button variant="audio" size="icon">
-              <Download className="w-4 h-4" />
+            <Button variant="audio" size="icon" onClick={handleLike}>
+              <Heart className={`w-4 h-4 ${isLiked ? 'fill-primary text-primary' : ''}`} />
             </Button>
 
             <Button variant="audio" size="icon" onClick={onMinimize}>
