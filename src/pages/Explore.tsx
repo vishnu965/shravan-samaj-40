@@ -43,7 +43,7 @@ export default function Explore() {
       const { data, error } = await supabase
         .from('audio_content')
         .select('*')
-        .order('created_at', { ascending: false })
+        .order('rating', { ascending: false })
         .limit(20);
 
       if (error) throw error;

@@ -55,7 +55,7 @@ export default function Home() {
       const { data, error } = await supabase
         .from('audio_content')
         .select('*')
-        .order('created_at', { ascending: false });
+        .order('rating', { ascending: false });
 
       if (error) throw error;
       setAudioContent(data || []);
