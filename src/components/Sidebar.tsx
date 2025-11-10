@@ -10,7 +10,12 @@ import {
   History, 
   HelpCircle, 
   LogOut,
-  X
+  X,
+  Image,
+  Video,
+  BookOpen,
+  ShoppingBag,
+  FileText
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useNavigate } from "react-router-dom";
@@ -103,6 +108,53 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             >
               <History className="w-5 h-5" />
               Listening History
+            </Button>
+
+            <Separator className="my-4" />
+
+            <Button
+              variant="ghost"
+              className="w-full justify-start gap-3"
+              onClick={() => handleNavigation('/photos')}
+            >
+              <Image className="w-5 h-5" />
+              Photos
+            </Button>
+
+            <Button
+              variant="ghost"
+              className="w-full justify-start gap-3"
+              onClick={() => handleNavigation('/videos')}
+            >
+              <Video className="w-5 h-5" />
+              Videos
+            </Button>
+
+            <Button
+              variant="ghost"
+              className="w-full justify-start gap-3"
+              onClick={() => handleNavigation('/books')}
+            >
+              <BookOpen className="w-5 h-5" />
+              Books
+            </Button>
+
+            <Button
+              variant="ghost"
+              className="w-full justify-start gap-3"
+              onClick={() => handleNavigation('/pdfs-gallery')}
+            >
+              <FileText className="w-5 h-5" />
+              PDFs
+            </Button>
+
+            <Button
+              variant="ghost"
+              className="w-full justify-start gap-3"
+              onClick={() => handleNavigation('/items')}
+            >
+              <ShoppingBag className="w-5 h-5" />
+              Shop
             </Button>
 
             <Separator className="my-4" />
