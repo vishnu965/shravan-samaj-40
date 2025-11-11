@@ -78,6 +78,16 @@ export default function Home() {
       {/* Mobile Header */}
       <header className="flex-shrink-0 bg-background/98 backdrop-blur-md z-30 px-4 py-3 border-b border-border/50">
         <div className="flex items-center gap-3">
+          {/* Menu Button */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="w-11 h-11"
+            onClick={() => setIsSidebarOpen(true)}
+          >
+            <Menu className="w-5 h-5" />
+          </Button>
+          
           {/* Profile Avatar */}
           <Avatar
             className="w-11 h-11 cursor-pointer ring-2 ring-primary/20 hover:ring-primary/40 transition-all"
