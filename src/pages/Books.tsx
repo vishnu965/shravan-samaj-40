@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Lock, BookOpen } from "lucide-react";
+import { Lock, BookOpen, ArrowLeft } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
 
@@ -63,6 +63,14 @@ export default function Books() {
   return (
     <div className="min-h-screen bg-background p-6">
       <div className="max-w-7xl mx-auto">
+        <Button
+          variant="ghost"
+          onClick={() => navigate("/home")}
+          className="mb-4"
+        >
+          <ArrowLeft className="w-5 h-5 mr-2" />
+          Back to Home
+        </Button>
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-4xl font-bold text-foreground">Books</h1>
           {user && (
