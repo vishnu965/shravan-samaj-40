@@ -38,7 +38,7 @@ export function AudioCard({
     <Card className="bg-card border border-border/50 hover:border-primary/30 hover:shadow-card-hover transition-all duration-300 overflow-hidden group rounded-xl">
       <div className="relative">
         {/* Audio Cover Image */}
-        <div className="aspect-square bg-gradient-hero relative overflow-hidden">
+        <div className="aspect-[4/3] bg-gradient-hero relative overflow-hidden">
           {imageUrl ? (
             <img 
               src={imageUrl} 
@@ -86,7 +86,7 @@ export function AudioCard({
         </div>
 
         {/* Content */}
-        <div className="p-2.5 space-y-1.5 relative">
+        <div className="p-2 space-y-1 relative">
           {/* Premium Lock Overlay */}
           {isPremium && !canAccess && (
             <div className="absolute inset-0 bg-black/90 backdrop-blur-sm rounded-b-xl flex items-center justify-center z-10">
