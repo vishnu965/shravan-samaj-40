@@ -6,7 +6,6 @@ import {
   User, 
   Settings, 
   Heart, 
-  Download, 
   History, 
   HelpCircle, 
   LogOut,
@@ -90,15 +89,6 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
             >
               <Heart className="w-5 h-5" />
               Favorites
-            </Button>
-
-            <Button
-              variant="ghost"
-              className="w-full justify-start gap-3"
-              onClick={() => handleNavigation('/downloads')}
-            >
-              <Download className="w-5 h-5" />
-              Downloads
             </Button>
 
             <Button
