@@ -34,6 +34,7 @@ import VideoManager from "./pages/VideoManager";
 import PDFManager from "./pages/PDFManager";
 import BookManager from "./pages/BookManager";
 import ItemManager from "./pages/ItemManager";
+import Settings from "./pages/Settings";
 
 const queryClient = new QueryClient();
 
@@ -71,6 +72,7 @@ const App = () => (
               <Route path="/pdf-manager" element={<ProtectedRoute><PDFManager /></ProtectedRoute>} />
               <Route path="/book-manager" element={<ProtectedRoute><BookManager /></ProtectedRoute>} />
               <Route path="/item-manager" element={<ProtectedRoute><ItemManager /></ProtectedRoute>} />
+              <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
               <Route path="/index" element={<Index />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
