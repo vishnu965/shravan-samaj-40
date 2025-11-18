@@ -143,6 +143,38 @@ export type Database = {
         }
         Relationships: []
       }
+      listening_history: {
+        Row: {
+          audio_content_id: string
+          created_at: string
+          id: string
+          played_at: string
+          user_id: string
+        }
+        Insert: {
+          audio_content_id: string
+          created_at?: string
+          id?: string
+          played_at?: string
+          user_id: string
+        }
+        Update: {
+          audio_content_id?: string
+          created_at?: string
+          id?: string
+          played_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "listening_history_audio_content_id_fkey"
+            columns: ["audio_content_id"]
+            isOneToOne: false
+            referencedRelation: "audio_content"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           created_at: string

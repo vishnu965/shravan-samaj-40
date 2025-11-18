@@ -158,6 +158,11 @@ export default function Player() {
         }
         await audioRef.current.play();
         setIsPlaying(true);
+        
+        // Track listening history when user starts playing
+        if (user && content?.id) {
+          trackListeningHistory(content.id);
+        }
       }
     } catch (error: any) {
       console.error("Playback error:", error);
@@ -167,6 +172,21 @@ export default function Player() {
         variant: "destructive",
       });
       setIsPlaying(false);
+    }
+  };
+
+  const trackListeningHistory = async (audioContentId: string) => {
+    try {
+      await supabase
+        .from('listening_history')
+        .insert({
+          user_id: user?.id,
+          audio_content_id: audioContentId,
+          played_at: new Date().toISOString()
+        });
+    } catch (error) {
+      // Silently fail - don't disrupt playback if history tracking fails
+      console.error("Error tracking listening history:", error);
     }
   };
 
